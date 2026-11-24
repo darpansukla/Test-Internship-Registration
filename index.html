@@ -1,0 +1,1350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Internship Registration Portal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #f5f5f7;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .apple-card {
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(229, 229, 234, 0.8);
+            box-shadow: 0 8px 24px 0 rgba(0, 0, 0, 0.04);
+        }
+        .apple-header {
+            background: rgba(255, 255, 255, 0.90);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(229, 229, 234, 0.6);
+        }
+        .uppercase-input { text-transform: uppercase; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in { animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        
+        .video-lock-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 99;
+            background: transparent;
+        }
+    </style>
+</head>
+<body class="text-slate-900 min-h-screen flex flex-col justify-between selection:bg-indigo-500 selection:text-white">
+
+    <!-- ================= FIRST SCREEN POPUP (Tap Anywhere to Play) ================= -->
+    <div id="firstScreenPopup" onclick="startMandatoryVideo()" class="fixed inset-0 bg-slate-900/80 backdrop-blur-md z-50 flex items-center justify-center p-4 cursor-pointer">
+        <div class="bg-white rounded-2xl p-6 max-w-lg w-full space-y-4 shadow-2xl animate-fade-in max-h-[90vh] overflow-y-auto pointer-events-none">
+            <div class="text-center space-y-1 border-b border-slate-100 pb-3">
+                <h2 class="text-sm font-black text-slate-900 uppercase">Welcome to the Internship Portal <br/><span class="text-indigo-600">ইণ্টাৰ্নশ্বিপ প’ৰ্টেললৈ স্বাগতম।</span></h2>
+                <p class="text-[10px] text-slate-400">Your attention is important to ensure you don’t miss any key details</p>
+            </div>
+
+            <div class="space-y-2 text-[11px] bg-slate-50 p-4 rounded-xl border border-slate-200">
+                <p><strong>Registration Start Date:</strong> <span class="text-red-600 font-bold">1st of May</span></p>
+                <p><strong>End Date:</strong> <span class="text-red-600 font-bold">June last Week 2027</span></p>
+                <p><strong>Internship Start Date:</strong> <span class="text-red-600 font-bold">22 June, 2027</span></p>
+                <p><strong>Internship Certificate Distribution Date:</strong> <span class="text-red-600 font-bold">2nd or 3rd Week of August, 2027</span></p>
+                <p><strong>Internship Dress Code:</strong> <span class="text-red-600 font-bold">Use Formal Dress or College Uniform which is suitable. Casual Dress not allowed.</span></p>
+                <p><strong>Attendance Requirement:</strong> <span class="text-red-600 font-bold">100% Attendance is required and daily log book signed by the Faculty</span></p>
+                <p><strong>Internship Fee:</strong> <span class="text-red-600 font-bold">₹1,180 (Rupees One Thousand One Hundred Eighty Only) Please pay via UPI app using Bank Transfer only.</span></p>
+            </div>
+
+            <div class="text-center text-[10px] font-bold text-slate-500 pt-1">
+                Made by Darpan Sukla
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= MANDATORY FULL-SCREEN LANDSCAPE VIDEO OVERLAY ================= -->
+    <div id="videoOverlay" class="hidden fixed inset-0 bg-black z-50 flex flex-col items-center justify-center overflow-hidden">
+        <div id="fullscreenVideoWrapper" class="w-full h-full relative bg-black flex items-center justify-center">
+            <div class="video-lock-overlay"></div>
+            <div id="playerContainer" class="w-full h-full absolute inset-0"></div>
+        </div>
+        <div class="absolute bottom-4 z-50 pointer-events-none bg-black/60 px-4 py-1.5 rounded-full backdrop-blur-sm">
+            <p class="text-white text-[10px] font-bold tracking-wider animate-pulse">Watch the briefing video carefully—once it ends, the Registration Portal will open automatically. — Made with ❤️ by Darpan Sukla</p>
+        </div>
+    </div>
+
+    <div class="max-w-md w-full mx-auto p-3 sm:p-4 flex-grow flex flex-col justify-between space-y-3">
+
+        <!-- HEADER -->
+        <header class="apple-header rounded-2xl p-3 shadow-sm flex items-center justify-between">
+            <div class="flex items-center space-x-2">
+                <div class="w-8 h-8 bg-slate-900 text-white rounded-xl flex items-center justify-center text-xs">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div>
+                    <h1 class="text-[11px] font-black tracking-tight text-slate-900 uppercase">Internship Registration Portal</h1>
+                    <p id="progressIndicator" class="text-[9px] text-indigo-600 font-bold">Screen 1 of 4: Payment Details</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- GLOBAL ERROR ALERT -->
+        <div id="errorAlert" class="hidden p-2.5 bg-rose-50 border border-rose-200 text-rose-700 rounded-xl text-[10px] font-bold text-center"></div>
+
+        <!-- MAIN CONTAINER -->
+        <main class="flex-grow space-y-3 flex flex-col justify-center">
+
+            <!-- ================= SCREEN 1: PAYMENT SECTION ================= -->
+            <div id="screen1" class="apple-card rounded-2xl p-5 space-y-4 animate-fade-in my-auto">
+                <div class="text-center space-y-1">
+                    <h2 class="text-xs font-black text-slate-900 uppercase">Payment Section</h2>
+                    <p class="text-[10px] text-slate-400">Complete internship program fee payment.</p>
+                </div>
+
+                <div class="p-3 bg-amber-50 border border-amber-200 rounded-xl text-center space-y-1">
+                    <p class="text-xs font-black text-amber-900">Internship Program Fee: ₹1,180</p>
+                    <p class="text-[9px] text-amber-700 font-medium">Rupees One Thousand One Hundred Eighty Only</p>
+                </div>
+
+                <!-- Bank Details Box -->
+                <div class="p-4 bg-slate-50 border border-slate-200 rounded-xl space-y-3 text-xs">
+                    <div class="flex flex-col">
+                        <span class="text-[9px] text-slate-400 font-bold uppercase">Account Holder:</span> 
+                        <span class="font-bold text-slate-800 text-xs select-text">The National Small Industries Corporation Ltd. (NSIC)</span>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="text-[9px] text-slate-400 font-bold uppercase">Bank Name:</span> 
+                        <span class="font-bold text-slate-800 text-xs select-text">State Bank of India</span>
+                    </div>
+                    <div class="flex items-center justify-between bg-white p-2.5 rounded-lg border border-slate-200">
+                        <div class="flex flex-col">
+                            <span class="text-[9px] text-slate-400 font-bold uppercase">Account Number:</span> 
+                            <span id="accNoText" class="font-mono font-black text-indigo-700 text-base tracking-wider select-text">10566982748</span>
+                        </div>
+                        <button type="button" onclick="copyTextDirect('accNoText', 'Account Number')" class="px-2.5 py-1.5 bg-slate-900 hover:bg-black text-white rounded-lg text-[9px] font-bold uppercase">
+                            <i class="fa-regular fa-copy"></i> Copy
+                        </button>
+                    </div>
+                    <div class="flex items-center justify-between bg-white p-2.5 rounded-lg border border-slate-200">
+                        <div class="flex flex-col">
+                            <span class="text-[9px] text-slate-400 font-bold uppercase">IFSC Code:</span> 
+                            <span id="ifscText" class="font-mono font-black text-indigo-700 text-base tracking-wider select-text">SBIN0000221</span>
+                        </div>
+                        <button type="button" onclick="copyTextDirect('ifscText', 'IFSC Code')" class="px-2.5 py-1.5 bg-slate-900 hover:bg-black text-white rounded-lg text-[9px] font-bold uppercase">
+                            <i class="fa-regular fa-copy"></i> Copy
+                        </button>
+                    </div>
+                </div>
+
+                <div class="text-[9px] text-slate-500 space-y-1">
+                    <p class="font-bold text-slate-700">Instructions:</p>
+                    <p>1. Open Google Pay, PhonePe, Paytm, or preferred UPI app and pay ₹1,180.</p>
+                    <p>2. Copy the UPI Transaction Reference Number / RRN.</p>
+                </div>
+
+                <div class="space-y-3">
+                    <div>
+                        <label class="block text-[9px] font-bold text-slate-500 uppercase mb-1">Transaction ID / UPI RRN *</label>
+                        <input type="text" id="upiRrnInput" placeholder="Enter Transaction ID / RRN" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-[11px] font-bold text-slate-800 focus:outline-none uppercase-input">
+                    </div>
+                    <div>
+                        <label class="block text-[9px] font-bold text-slate-500 uppercase mb-1">Upload Payment Proof Screenshot *</label>
+                        <input type="file" id="paymentProofInput" accept="image/*" class="w-full text-[10px] text-slate-500 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-[10px] file:font-black file:bg-slate-900 file:text-white hover:file:bg-black">
+                    </div>
+
+                    <button type="button" onclick="validateScreen1()" class="w-full bg-slate-900 hover:bg-black text-white font-black py-3 rounded-xl text-[11px] uppercase tracking-wider shadow-md">
+                        Proceed to Registration Form <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ================= SCREEN 2: REGISTRATION FORM ================= -->
+            <div id="screen2" class="hidden apple-card rounded-2xl p-5 space-y-4 animate-fade-in my-auto max-h-[75vh] overflow-y-auto">
+                <div class="text-center space-y-1">
+                    <h2 class="text-xs font-black text-slate-900 uppercase">Internship Registration Form</h2>
+                    <p class="text-[10px] text-slate-400">All data automatically converts to CAPITAL LETTERS.</p>
+                </div>
+
+                <div class="space-y-3 text-[10px]">
+                    <!-- Shift Timing -->
+                    <div>
+                        <label class="block font-bold text-slate-500 uppercase mb-1">Shift Timing Preference *</label>
+                        <select id="shiftTimingSelect" onchange="checkShiftModal(this)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
+                            <option value="" disabled selected>-- Select Shift Preference --</option>
+                            <option value="Morning Batch- 09:30 to 01:30 Conducted by Darpan Sukla">Morning Batch- 09:30 to 01:30 (Conducted by Darpan Sukla)</option>
+                            <option value="Evening Batch- 01:30 to 05:30 Conducted by Ms. Soma Chakraborty">Evening Batch- 01:30 to 05:30 (Conducted by Ms. Soma Chakraborty)</option>
+                        </select>
+                    </div>
+
+                    <!-- Full Intern Name Setup -->
+                    <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-2">
+                        <label class="block font-bold text-slate-700 uppercase">Intern Full Name *</label>
+                        <div class="grid grid-cols-3 gap-1.5">
+                            <div>
+                                <input type="text" id="formFirstName" placeholder="FIRST" oninput="convertToUpperCase(this); updateFullNameDisplay();" class="w-full px-2 py-2 bg-white border border-slate-200 rounded-lg font-bold uppercase-input text-slate-800">
+                            </div>
+                            <div>
+                                <input type="text" id="formMiddleName" placeholder="MIDDLE" oninput="convertToUpperCase(this); updateFullNameDisplay();" class="w-full px-2 py-2 bg-white border border-slate-200 rounded-lg font-bold uppercase-input text-slate-800">
+                            </div>
+                            <div>
+                                <input type="text" id="formLastName" placeholder="LAST" oninput="convertToUpperCase(this); updateFullNameDisplay();" class="w-full px-2 py-2 bg-white border border-slate-200 rounded-lg font-bold uppercase-input text-slate-800">
+                            </div>
+                        </div>
+                        <p class="text-[10px] font-black text-indigo-700">Combined: <span id="displayCombinedFullName">--</span></p>
+                    </div>
+
+                    <!-- Father's Name -->
+                    <div>
+                        <label class="block font-bold text-slate-500 uppercase mb-1">Father's Name *</label>
+                        <input type="text" id="formFathersName" placeholder="ENTER FATHER NAME" oninput="convertToUpperCase(this)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold uppercase-input text-slate-800">
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-500 uppercase mb-1">Mother's Name *</label>
+                        <input type="text" id="formMothersName" placeholder="ENTER MOTHER NAME" oninput="convertToUpperCase(this)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold uppercase-input text-slate-800">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block font-bold text-slate-500 uppercase mb-1">Gender *</label>
+                            <select id="formGender" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
+                                <option value="" disabled selected>-- Select --</option>
+                                <option value="Male">Male</option>
+                                <option value="Female">Female</option>
+                                <option value="Others">Others</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-500 uppercase mb-1">Marital Status *</label>
+                            <select id="formMarital" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
+                                <option value="" disabled selected>-- Select --</option>
+                                <option value="Single">Single</option>
+                                <option value="Married">Married</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Date of Birth & Live Age -->
+                    <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-2">
+                        <label class="block font-bold text-slate-500 uppercase">Date of Birth (DD / MM / YYYY) *</label>
+                        <div class="grid grid-cols-3 gap-2">
+                            <select id="dobDay" onchange="calculateAge()" class="px-2 py-1.5 bg-white border border-slate-200 rounded-lg font-bold">
+                                <option value="" disabled selected>Day</option>
+                            </select>
+                            <select id="dobMonth" onchange="calculateAge()" class="px-2 py-1.5 bg-white border border-slate-200 rounded-lg font-bold">
+                                <option value="" disabled selected>Month</option>
+                                <option value="1">Jan</option><option value="2">Feb</option><option value="3">Mar</option><option value="4">Apr</option><option value="5">May</option><option value="6">Jun</option>
+                                <option value="7">Jul</option><option value="8">Aug</option><option value="9">Sep</option><option value="10">Oct</option><option value="11">Nov</option><option value="12">Dec</option>
+                            </select>
+                            <select id="dobYear" onchange="calculateAge()" class="px-2 py-1.5 bg-white border border-slate-200 rounded-lg font-bold">
+                                <option value="" disabled selected>Year</option>
+                            </select>
+                        </div>
+                        <p class="text-[10px] font-bold text-indigo-600">Live Age: <span id="displayAge">--</span></p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block font-bold text-slate-500 uppercase mb-1">Category *</label>
+                            <select id="formCategory" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
+                                <option value="" disabled selected>-- Select --</option>
+                                <option value="General (Unreserved)">General (Unreserved)</option>
+                                <option value="Economically Weaker Section (EWS)">Economically Weaker Section (EWS)</option>
+                                <option value="Other Backward Classes (OBC)">Other Backward Classes (OBC)</option>
+                                <option value="Scheduled Castes (SC)">Scheduled Castes (SC)</option>
+                                <option value="Scheduled Tribes (ST)">Scheduled Tribes (ST)</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-500 uppercase mb-1">Religion *</label>
+                            <select id="formReligion" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
+                                <option value="" disabled selected>-- Select --</option>
+                                <option value="Hinduism">Hinduism</option>
+                                <option value="Islam">Islam</option>
+                                <option value="Christianity">Christianity</option>
+                                <option value="Sikhism">Sikhism</option>
+                                <option value="Buddhism">Buddhism</option>
+                                <option value="Jainism">Jainism</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- College & Stream -->
+                    <div>
+                        <label class="block font-bold text-slate-500 uppercase mb-1">Choose Your College *</label>
+                        <select id="formCollege" onchange="toggleOtherField('formCollege', 'otherCollegeContainer')" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
+                            <option value="" disabled selected>-- Select College --</option>
+                            <option value="Assam down town University">Assam down town University</option>
+                            <option value="B. Borooah College">B. Borooah College</option>
+                            <option value="Dispur College">Dispur College</option>
+                            <option value="Gauhati Commerce College">Gauhati Commerce College</option>
+                            <option value="Guwahati College">Guwahati College</option>
+                            <option value="K.C. Das Commerce College">K.C. Das Commerce College</option>
+                            <option value="S.B. Deorah College">S.B. Deorah College</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <div id="otherCollegeContainer" class="hidden mt-2">
+                            <input type="text" id="formCollegeOther" placeholder="ENTER COLLEGE NAME" oninput="convertToUpperCase(this)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold uppercase-input">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block font-bold text-slate-500 uppercase mb-1">Choose Your Stream *</label>
+                        <select id="formStream" onchange="toggleOtherField('formStream', 'otherStreamContainer')" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
+                            <option value="" disabled selected>-- Select Stream --</option>
+                            <option value="Arts">Arts</option>
+                            <option value="Commerce">Commerce</option>
+                            <option value="Science">Science</option>
+                            <option value="Other">Other</option>
+                        </select>
+                        <div id="otherStreamContainer" class="hidden mt-2">
+                            <input type="text" id="formStreamOther" placeholder="ENTER STREAM" oninput="convertToUpperCase(this)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold uppercase-input">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block font-bold text-slate-500 uppercase mb-1">What Is Your Major Subject? *</label>
+                        <select id="formMajor" onchange="toggleOtherField('formMajor', 'otherMajorContainer')" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
+                            <option value="" disabled selected>-- Select Major Subject --</option>
+                            <option value="Accountancy">Accountancy</option><option value="Business Mathematics">Business Mathematics</option>
+                            <option value="Chemistry">Chemistry</option><option value="Computer Science">Computer Science</option>
+                            <option value="Economics">Economics</option><option value="Education">Education</option>
+                            <option value="English">English</option><option value="Finance">Finance</option>
+                            <option value="Geography">Geography</option><option value="Geology">Geology</option>
+                            <option value="Hindi">Hindi</option><option value="History">History</option>
+                            <option value="Home Science">Home Science</option><option value="Human Resource Management (HRM)">Human Resource Management (HRM)</option>
+                            <option value="Management">Management</option><option value="Marketing">Marketing</option>
+                            <option value="Mathematics">Mathematics</option><option value="Physics">Physics</option>
+                            <option value="Political Science">Political Science</option><option value="Sociology">Sociology</option>
+                            <option value="Zoology">Zoology</option><option value="Other">Other</option>
+                        </select>
+                        <div id="otherMajorContainer" class="hidden mt-2">
+                            <input type="text" id="formMajorOther" placeholder="ENTER MAJOR SUBJECT" oninput="convertToUpperCase(this)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold uppercase-input">
+                        </div>
+                    </div>
+
+                    <!-- Addresses -->
+                    <div>
+                        <label class="block font-bold text-slate-500 uppercase mb-1">Present / Postal Address *</label>
+                        <textarea id="formAddress" placeholder="ENTER PRESENT ADDRESS" oninput="convertToUpperCase(this)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold uppercase-input"></textarea>
+                    </div>
+
+                    <div class="flex items-center space-x-2 py-1">
+                        <input type="checkbox" id="sameAddressCheck" onclick="togglePermanentAddress(this)" class="w-4 h-4 text-indigo-600 rounded">
+                        <label for="sameAddressCheck" class="font-bold text-slate-700 cursor-pointer">Permanent Address is same as Present Address</label>
+                    </div>
+
+                    <div id="permAddressContainer">
+                        <label class="block font-bold text-slate-500 uppercase mb-1">Permanent Address *</label>
+                        <textarea id="formPermanentAddress" placeholder="ENTER PERMANENT ADDRESS" oninput="convertToUpperCase(this)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold uppercase-input"></textarea>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block font-bold text-slate-500 uppercase mb-1">PIN Code (6 Digits) *</label>
+                            <input type="text" id="formPin" maxlength="6" placeholder="781001" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-500 uppercase mb-1">Nationality *</label>
+                            <input type="text" id="formNationality" value="INDIAN" readonly class="w-full px-3 py-2 bg-slate-100 border border-slate-200 rounded-xl font-bold text-slate-500">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block font-bold text-slate-500 uppercase mb-1">Mobile No. (Self) *</label>
+                            <input type="text" id="formMobileSelf" maxlength="10" placeholder="10-digit number" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold">
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-500 uppercase mb-1">Mobile No. (Guardian)</label>
+                            <input type="text" id="formMobileGuardian" maxlength="10" placeholder="Optional" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block font-bold text-slate-500 uppercase mb-1">Active E-mail Address *</label>
+                        <input type="email" id="formEmail" onclick="triggerEmailWarningPopup()" placeholder="Tap to enter active email address" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
+                    </div>
+
+                    <div>
+                        <label class="block font-bold text-slate-500 uppercase mb-1">Educational Qualification *</label>
+                        <select id="formEducation" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
+                            <option value="" disabled selected>-- Select Qualification --</option>
+                            <option value="12th Passed">12th Passed</option>
+                            <option value="Pursuing graduation-1st Sem">Pursuing graduation-1st Sem</option>
+                            <option value="Pursuing graduation-2nd Sem">Pursuing graduation-2nd Sem</option>
+                            <option value="Pursuing graduation-3rd Sem">Pursuing graduation-3rd Sem</option>
+                            <option value="Pursuing graduation-4th Sem">Pursuing graduation-4th Sem</option>
+                            <option value="Pursuing graduation-5th Sem">Pursuing graduation-5th Sem</option>
+                            <option value="Pursuing graduation-6th Sem">Pursuing graduation-6th Sem</option>
+                            <option value="Graduated">Graduated</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block font-bold text-slate-500 uppercase mb-1">Working Laptop or Tablet for Internship? *</label>
+                        <select id="formDevice" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
+                            <option value="" disabled selected>-- Select Device Status --</option>
+                            <option value="Yes, I have a laptop">Yes, I have a laptop</option>
+                            <option value="Yes, I have a tablet">Yes, I have a tablet</option>
+                            <option value="No, I do not have either device">No, I do not have either device</option>
+                        </select>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div>
+                            <label class="block font-bold text-slate-500 uppercase mb-1">Basic Computer Skills *</label>
+                            <select id="formComputerSkills" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
+                                <option value="" disabled selected>-- Select --</option>
+                                <option value="Beginner Level">Beginner Level</option>
+                                <option value="Intermediate Level">Intermediate Level</option>
+                                <option value="Advanced Level">Advanced Level</option>
+                                <option value="No Basic Computer Skills">No Basic Computer Skills</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block font-bold text-slate-500 uppercase mb-1">Typing Skill Level *</label>
+                            <select id="formTypingSkills" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
+                                <option value="" disabled selected>-- Select --</option>
+                                <option value="Beginner Level">Beginner Level</option>
+                                <option value="Intermediate Level">Intermediate Level</option>
+                                <option value="Advanced Level">Advanced Level</option>
+                                <option value="No Typing Skills">No Typing Skills</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-2 pt-3">
+                        <button type="button" onclick="goToScreen(1)" class="w-1/3 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-3 rounded-xl text-[10px] uppercase">
+                            <i class="fa-solid fa-arrow-left"></i> Back
+                        </button>
+                        <button type="button" onclick="validateScreen2()" class="w-2/3 bg-slate-900 hover:bg-black text-white font-black py-3 rounded-xl text-[11px] uppercase tracking-wider shadow-md">
+                            Verify Names & Review <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= SCREEN 3: REVIEW ALL DATA ================= -->
+            <div id="screen3" class="hidden apple-card rounded-2xl p-5 space-y-4 animate-fade-in my-auto max-h-[75vh] overflow-y-auto">
+                <div class="text-center space-y-1">
+                    <h2 class="text-xs font-black text-slate-900 uppercase">Review Your Data</h2>
+                    <p class="text-[10px] text-slate-400">Please carefully verify your submitted details below.</p>
+                </div>
+
+                <div id="reviewContentBox" class="p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-1.5 text-[10px] text-slate-700">
+                    <!-- Populated dynamically -->
+                </div>
+
+                <div class="flex gap-2 pt-2">
+                    <button type="button" onclick="goToScreen(2)" class="w-1/3 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-3 rounded-xl text-[10px] uppercase">
+                        <i class="fa-solid fa-arrow-left"></i> Back
+                    </button>
+                    <button type="button" onclick="goToScreen(4)" class="w-2/3 bg-indigo-600 hover:bg-indigo-700 text-white font-black py-3 rounded-xl text-[10px] uppercase tracking-wider">
+                        Proceed to Photo & Final OTP <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ================= SCREEN 4: PASSPORT PHOTO CAPTURE, FINAL EMAIL OTP & RECEIPT ================= -->
+            <div id="screen4" class="hidden apple-card rounded-2xl p-5 space-y-4 animate-fade-in my-auto text-center">
+                
+                <div id="cameraScanStage" class="space-y-3">
+                    <div class="flex items-center justify-between">
+                        <button type="button" onclick="goToScreen(3)" class="px-2.5 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold rounded-lg text-[10px] uppercase flex items-center gap-1">
+                            <i class="fa-solid fa-arrow-left"></i> Back
+                        </button>
+                        <span class="text-[9px] font-bold text-slate-400 uppercase">Step 4 of 4</span>
+                    </div>
+
+                    <h2 class="text-xs font-black text-slate-900 uppercase">Passport Photo & Final Verification</h2>
+                    <p class="text-[10px] text-slate-400">Capture your passport photo and verify your email via OTP to submit.</p>
+
+                    <div class="relative w-full aspect-square max-w-[180px] mx-auto bg-slate-100 rounded-2xl overflow-hidden border border-slate-200 shadow-inner flex items-center justify-center">
+                        <input type="file" id="passportPhotoInput" accept="image/*" capture="user" onchange="previewPassportPhoto(event)" class="absolute inset-0 opacity-0 cursor-pointer z-10">
+                        <div id="photoPlaceholder" class="space-y-1 text-slate-400 p-4">
+                            <i class="fa-solid fa-camera text-2xl text-indigo-600"></i>
+                            <p class="text-[10px] font-bold">Tap to Open Camera & Take Photo</p>
+                        </div>
+                        <img id="passportPhotoPreview" class="hidden w-full h-full object-cover">
+                    </div>
+
+                    <div class="flex gap-2">
+                        <button type="button" id="retakePhotoBtn" onclick="triggerPhotoCapture()" class="hidden w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2 rounded-xl text-[10px] uppercase">
+                            <i class="fa-solid fa-rotate-right"></i> Retake Photo
+                        </button>
+                    </div>
+
+                    <!-- Final Email OTP Section (Unlocked after photo capture) -->
+                    <div id="finalEmailOtpBox" class="hidden p-3.5 bg-slate-50 border border-slate-200 rounded-xl space-y-2.5 text-left animate-fade-in">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex-grow">
+                                <span class="text-[9px] font-bold text-slate-400 uppercase block">Verification Email</span>
+                                <span id="finalVerifyEmailText" class="text-[11px] font-black text-slate-800 break-all"></span>
+                                <div id="editFinalEmailContainer" class="hidden mt-1.5 space-y-1.5">
+                                    <input type="email" id="editFinalEmailInput" placeholder="Enter active email address" class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-[11px] font-bold text-slate-800 focus:outline-none focus:border-indigo-500">
+                                    <div class="flex gap-1.5">
+                                        <button type="button" onclick="saveEditedFinalEmail()" class="px-3 py-1 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-lg text-[9px] uppercase">Save Email</button>
+                                        <button type="button" onclick="cancelEditFinalEmail()" class="px-3 py-1 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold rounded-lg text-[9px] uppercase">Cancel</button>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex flex-col items-end gap-1 shrink-0">
+                                <span id="finalEmailVerifiedBadge" class="hidden px-2 py-0.5 bg-emerald-100 text-emerald-700 rounded-full text-[9px] font-black uppercase">
+                                    <i class="fa-solid fa-circle-check"></i> Verified
+                                </span>
+                                <button type="button" id="editFinalEmailBtn" onclick="toggleEditFinalEmail()" class="px-2.5 py-1 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-lg text-[9px] font-bold uppercase">
+                                    <i class="fa-solid fa-pen"></i> Edit Email
+                                </button>
+                            </div>
+                        </div>
+
+                        <div id="finalSendOtpStep">
+                            <button type="button" id="sendFinalOtpBtn" onclick="requestFinalOTP()" class="w-full bg-slate-900 hover:bg-black text-white font-black py-2.5 rounded-xl text-[10px] uppercase tracking-wider shadow-sm">
+                                <i class="fa-solid fa-paper-plane"></i> Send Final Submission OTP
+                            </button>
+                        </div>
+
+                        <div id="finalEnterOtpStep" class="hidden space-y-2">
+                            <p class="text-[9px] text-indigo-700 font-bold text-center">6-digit verification code sent to your email.</p>
+                            <div class="flex gap-2">
+                                <input type="text" id="finalOtpInput" maxlength="6" placeholder="123456" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-center text-xs font-black tracking-widest text-slate-800 focus:outline-none">
+                                <button type="button" id="verifyFinalOtpBtn" onclick="verifyFinalOTP()" class="px-4 bg-emerald-600 hover:bg-emerald-700 text-white font-black rounded-xl text-[10px] uppercase tracking-wider whitespace-nowrap">
+                                    Verify OTP
+                                </button>
+                            </div>
+                            <button type="button" onclick="requestFinalOTP()" class="w-full text-[9px] text-slate-500 hover:text-indigo-600 font-bold underline text-center">
+                                Resend OTP
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-2 pt-1">
+                        <button type="button" onclick="goToScreen(3)" class="w-1/3 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-3 rounded-xl text-[10px] uppercase">
+                            <i class="fa-solid fa-arrow-left"></i> Back
+                        </button>
+                        <button type="button" id="finalSubmitBtn" onclick="submitCompleteRegistration()" disabled class="w-2/3 bg-slate-200 text-slate-400 font-black py-3 rounded-xl text-[11px] uppercase tracking-wider transition-all cursor-not-allowed">
+                            Complete Final Submission
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Acknowledgement Receipt Stage -->
+                <div id="receiptStage" class="hidden space-y-4 text-left max-h-[75vh] overflow-y-auto">
+                    <div id="receiptCard" class="bg-white p-4 rounded-2xl border border-slate-200 space-y-3 text-[10px]">
+                        <div class="text-center border-b border-slate-100 pb-2">
+                            <h3 class="text-xs font-black uppercase text-slate-900">Internship Registration Acknowledgement</h3>
+                            <p class="text-[9px] text-indigo-600 font-bold" id="receiptRefNo">REG-XXXXXX</p>
+                        </div>
+                        <div class="space-y-1 text-slate-700 border-b border-slate-100 pb-2">
+                            <p><strong>Name:</strong> <span id="rcptName"></span></p>
+                            <p><strong>Email:</strong> <span id="rcptEmail"></span></p>
+                            <p><strong>Shift:</strong> <span id="rcptShift"></span></p>
+                            <p><strong>College:</strong> <span id="rcptCollege"></span></p>
+                            <p><strong>Transaction ID:</strong> <span id="rcptRrn"></span></p>
+                            <p class="text-emerald-600 font-bold pt-1"><i class="fa-solid fa-circle-check"></i> Status: Verified & Enrolled</p>
+                        </div>
+
+                        <!-- Important Internship Rules & Guidelines on Receipt -->
+                        <div class="bg-amber-50 border border-amber-200 p-2.5 rounded-xl space-y-1 text-[9px] text-amber-900">
+                            <p class="font-black uppercase">Mandatory Rules & Guidelines (2027):</p>
+                            <p>• <strong>Dress Code:</strong> Formal Dress or College Uniform must be worn during the internship program. Non-formal dress is strictly not allowed for both Male & Female interns.</p>
+                            <p>• <strong>Attendance & Logbook:</strong> 100% attendance is required without fail. Bring your logbook daily for signatures. If absent, the logbook will not be signed.</p>
+                            <p>• <strong>Property & Conduct:</strong> Any damage to institution furniture will require full payment by the responsible intern. Zero tolerance for disrespect/arguing with faculty (certificate will be held).</p>
+                            <p>• <strong>Strict Violations:</strong> Any violation by male or female interns will result in internship certificates being withheld. Fighting between interns will result in the institute directly handing over individuals to the police station.</p>
+                            <p>• <strong>Prohibitions:</strong> Drinking, smoking, and gutkha/tobacco consumption are strictly prohibited.</p>
+                            <p>• <strong>Devices & Telegram:</strong> Bringing your own laptop or tablet is strongly recommended for better experience (smartphone is acceptable if unavailable). Morning batch interns must install Telegram.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-2">
+                        <button type="button" onclick="downloadReceipt()" class="flex-grow bg-slate-900 hover:bg-black text-white font-black py-3 rounded-xl text-[10px] uppercase tracking-wider">
+                            <i class="fa-solid fa-download"></i> Download Acknowledgement Receipt
+                        </button>
+                        <a href="https://chat.whatsapp.com/YOUR_GROUP_INVITE_LINK" target="_blank" class="flex-grow bg-emerald-600 hover:bg-emerald-700 text-white font-black py-3 rounded-xl text-[10px] uppercase tracking-wider text-center flex items-center justify-center gap-1.5">
+                            <i class="fa-brands fa-whatsapp text-sm"></i> Join WhatsApp Group
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+        </main>
+
+        <footer class="apple-header rounded-xl py-2 px-3 text-center text-[9px] text-slate-400 shadow-sm">
+            Made by Darpan Sukla
+        </footer>
+
+    </div>
+
+    <!-- MODERN NAME & FATHER'S NAME SPELLING VERIFICATION MODAL -->
+    <div id="spellingVerifyModal" class="hidden fixed inset-0 bg-slate-900/70 backdrop-blur-md z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl p-5 max-w-sm w-full space-y-4 shadow-2xl border border-slate-100 animate-fade-in">
+            <div class="text-center space-y-1 border-b border-slate-100 pb-3">
+                <div class="w-10 h-10 bg-indigo-50 text-indigo-600 rounded-2xl flex items-center justify-center mx-auto text-base mb-1">
+                    <i class="fa-solid fa-spell-check"></i>
+                </div>
+                <h3 class="text-xs font-black uppercase text-slate-900 tracking-wide">Certificate Spelling Verification</h3>
+                <p class="text-[10px] text-slate-500">Re-type both names below without looking to confirm zero spelling mistakes on your certificate.</p>
+            </div>
+
+            <!-- Blind Verification Mode -->
+            <div id="blindVerifyFields" class="space-y-3 text-[10px]">
+                <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-1.5">
+                    <label class="block font-bold text-slate-600 uppercase text-[9px]">Re-type Intern Full Name *</label>
+                    <div class="relative">
+                        <input type="text" id="confirmInternNameInput" placeholder="TYPE INTERN FULL NAME" oninput="checkLiveSpellingMatch()" class="w-full px-3 py-2.5 pr-8 bg-white border border-slate-300 rounded-xl font-bold uppercase-input text-slate-800 focus:outline-none focus:border-indigo-500 transition-colors">
+                        <i id="internMatchIcon" class="fa-solid fa-circle-check text-slate-300 absolute right-3 top-1/2 -translate-y-1/2 text-xs transition-colors"></i>
+                    </div>
+                </div>
+
+                <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-1.5">
+                    <label class="block font-bold text-slate-600 uppercase text-[9px]">Re-type Father's Name *</label>
+                    <div class="relative">
+                        <input type="text" id="confirmFathersNameInput" placeholder="TYPE FATHER'S NAME" oninput="checkLiveSpellingMatch()" class="w-full px-3 py-2.5 pr-8 bg-white border border-slate-300 rounded-xl font-bold uppercase-input text-slate-800 focus:outline-none focus:border-indigo-500 transition-colors">
+                        <i id="fatherMatchIcon" class="fa-solid fa-circle-check text-slate-300 absolute right-3 top-1/2 -translate-y-1/2 text-xs transition-colors"></i>
+                    </div>
+                </div>
+
+                <div class="flex gap-2 pt-1">
+                    <button type="button" onclick="enableDirectNameEdit()" class="w-1/3 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 font-bold py-2.5 rounded-xl text-[10px] uppercase">
+                        <i class="fa-solid fa-pen"></i> Edit Names
+                    </button>
+                    <button type="button" id="confirmSpellingBtn" onclick="confirmSpellingVerification()" disabled class="w-2/3 bg-slate-200 text-slate-400 font-black py-2.5 rounded-xl text-[10px] uppercase tracking-wider transition-all cursor-not-allowed">
+                        Confirm & Continue <i class="fa-solid fa-check"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Direct Edit Mode (Only Intern Name & Father's Name) -->
+            <div id="directEditNamesFields" class="hidden space-y-3 text-[10px]">
+                <div class="p-3 bg-amber-50/60 border border-amber-200 rounded-xl space-y-2">
+                    <label class="block font-bold text-slate-700 uppercase text-[9px]">Edit Intern Name (First / Middle / Last) *</label>
+                    <div class="grid grid-cols-3 gap-1.5">
+                        <input type="text" id="modalEditFirstName" placeholder="FIRST" oninput="convertToUpperCase(this)" class="w-full px-2 py-2 bg-white border border-slate-300 rounded-lg font-bold uppercase-input text-slate-800">
+                        <input type="text" id="modalEditMiddleName" placeholder="MIDDLE" oninput="convertToUpperCase(this)" class="w-full px-2 py-2 bg-white border border-slate-300 rounded-lg font-bold uppercase-input text-slate-800">
+                        <input type="text" id="modalEditLastName" placeholder="LAST" oninput="convertToUpperCase(this)" class="w-full px-2 py-2 bg-white border border-slate-300 rounded-lg font-bold uppercase-input text-slate-800">
+                    </div>
+                </div>
+
+                <div class="p-3 bg-amber-50/60 border border-amber-200 rounded-xl space-y-1.5">
+                    <label class="block font-bold text-slate-700 uppercase text-[9px]">Edit Father's Name *</label>
+                    <input type="text" id="modalEditFathersName" placeholder="ENTER FATHER'S NAME" oninput="convertToUpperCase(this)" class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg font-bold uppercase-input text-slate-800">
+                </div>
+
+                <div class="flex gap-2 pt-1">
+                    <button type="button" onclick="cancelDirectNameEdit()" class="w-1/3 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-xl text-[10px] uppercase">
+                        Cancel
+                    </button>
+                    <button type="button" onclick="saveDirectNameEdit()" class="w-2/3 bg-indigo-600 hover:bg-indigo-700 text-white font-black py-2.5 rounded-xl text-[10px] uppercase tracking-wider shadow-md">
+                        Save & Re-Verify <i class="fa-solid fa-check"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL POPUP -->
+    <div id="customModal" class="hidden fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl p-5 max-w-xs w-full text-center space-y-3 shadow-xl">
+            <div id="modalIcon" class="w-10 h-10 bg-amber-50 text-amber-600 rounded-xl flex items-center justify-center mx-auto text-sm">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <h3 id="modalTitle" class="text-xs font-black uppercase text-slate-900">Notice</h3>
+            <p id="modalMessage" class="text-[10px] text-slate-600"></p>
+            <button type="button" onclick="closeModal()" class="w-full bg-slate-900 text-white font-black py-2.5 rounded-xl text-[10px] uppercase">
+                Understood & Proceed
+            </button>
+        </div>
+    </div>
+
+    <!-- YouTube IFrame API -->
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script>
+        const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbywGz79XMo2toP3QEEh3nBi2kx5AiUybnjGwyrCNsUoMgYFD_gNKlvQscDmbZgfoRbSYQ/exec";
+
+        let verifiedEmail = "";
+        let isFinalEmailVerified = false;
+        let emailWarningShown = false;
+        let paymentProofBase64 = "";
+        let passportPhotoBase64 = "";
+        let generatedRegNo = "";
+        let ytPlayer;
+
+        window.addEventListener('DOMContentLoaded', () => {
+            let daySelect = document.getElementById('dobDay');
+            for(let i=1; i<=31; i++) {
+                let opt = document.createElement('option');
+                opt.value = i < 10 ? '0' + i : i;
+                opt.innerText = i;
+                daySelect.appendChild(opt);
+            }
+            let yearSelect = document.getElementById('dobYear');
+            let currentYear = new Date().getFullYear();
+            for(let i=currentYear-10; i>=currentYear-60; i--) {
+                let opt = document.createElement('option');
+                opt.value = i;
+                opt.innerText = i;
+                yearSelect.appendChild(opt);
+            }
+        });
+
+        function startMandatoryVideo() {
+            document.getElementById('firstScreenPopup').classList.add('hidden');
+            document.getElementById('videoOverlay').classList.remove('hidden');
+            
+            let elem = document.documentElement;
+            if (elem.requestFullscreen) {
+                elem.requestFullscreen().catch(() => {});
+            } else if (elem.webkitRequestFullscreen) {
+                elem.webkitRequestFullscreen();
+            }
+
+            if (screen.orientation && screen.orientation.lock) {
+                screen.orientation.lock('landscape').catch(() => {});
+            }
+
+            if (typeof YT !== 'undefined' && YT.Player) {
+                initYouTubePlayer();
+            }
+        }
+
+        function onYouTubeIframeAPIReady() {
+            // API ready hook
+        }
+
+        function initYouTubePlayer() {
+            ytPlayer = new YT.Player('playerContainer', {
+                height: '100%',
+                width: '100%',
+                videoId: 'NEdGi_5wojA',
+                playerVars: {
+                    'autoplay': 1,
+                    'controls': 0,
+                    'disablekb': 1,
+                    'fs': 0,
+                    'modestbranding': 1,
+                    'rel': 0,
+                    'iv_load_policy': 3
+                },
+                events: {
+                    'onReady': (event) => {
+                        event.target.unMute();
+                        event.target.setVolume(100);
+                        event.target.playVideo();
+                    },
+                    'onStateChange': (event) => {
+                        if (event.data === 0) {
+                            document.getElementById('videoOverlay').classList.add('hidden');
+                            if (document.exitFullscreen) {
+                                document.exitFullscreen().catch(() => {});
+                            } else if (document.webkitExitFullscreen) {
+                                document.webkitExitFullscreen();
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function showError(msg) {
+            let alertBox = document.getElementById('errorAlert');
+            alertBox.innerText = msg;
+            alertBox.classList.remove('hidden');
+            setTimeout(() => alertBox.classList.add('hidden'), 4000);
+        }
+
+        function convertToUpperCase(input) {
+            input.value = input.value.toUpperCase();
+        }
+
+        function copyTextDirect(elementId, labelName) {
+            let textElement = document.getElementById(elementId);
+            let textToCopy = textElement.innerText;
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(textToCopy).then(() => {
+                    showError(labelName + " copied to clipboard!");
+                }).catch(() => {
+                    fallbackCopy(textElement, labelName);
+                });
+            } else {
+                fallbackCopy(textElement, labelName);
+            }
+        }
+
+        function fallbackCopy(element, labelName) {
+            try {
+                let range = document.createRange();
+                range.selectNodeContents(element);
+                let selection = window.getSelection();
+                selection.removeAllRanges();
+                selection.addRange(range);
+                let successful = document.execCommand('copy');
+                if (successful) {
+                    showError(labelName + " copied successfully!");
+                } else {
+                    showError("Please manually copy the " + labelName);
+                }
+            } catch (err) {
+                showError("Copy failed. Please select text manually.");
+            }
+        }
+
+        function goToScreen(screenNum) {
+            for(let i=1; i<=4; i++) {
+                document.getElementById('screen' + i).classList.add('hidden');
+            }
+            document.getElementById('screen' + screenNum).classList.remove('hidden');
+            document.getElementById('progressIndicator').innerText = "Screen " + screenNum + " of 4: " + getScreenTitle(screenNum);
+
+            if(screenNum === 3) {
+                populateReviewScreen();
+            }
+            if(screenNum === 4) {
+                prepareScreen4EmailVerification();
+            }
+        }
+
+        function getScreenTitle(num) {
+            if(num === 1) return "Payment Details";
+            if(num === 2) return "Registration Form";
+            if(num === 3) return "Data Review";
+            if(num === 4) return "Photo & Final Email OTP";
+        }
+
+        /* ================= EMAIL WARNING POP-UP ================= */
+        function triggerEmailWarningPopup() {
+            if (!emailWarningShown) {
+                emailWarningShown = true;
+                showModal(
+                    "Active Email Warning",
+                    "Please enter a valid, active email address that you can access right now. You will receive a 6-digit OTP on this email to complete your final application submission."
+                );
+            }
+        }
+
+        /* ================= SCREEN 1: PAYMENT VALIDATION ================= */
+        function validateScreen1() {
+            let rrn = document.getElementById('upiRrnInput').value.trim();
+            let fileInput = document.getElementById('paymentProofInput');
+
+            if(!rrn) {
+                showError("Please enter your Transaction ID / UPI RRN.");
+                return;
+            }
+            if(fileInput.files.length === 0) {
+                showError("Please upload your payment screenshot.");
+                return;
+            }
+
+            let file = fileInput.files[0];
+            let reader = new FileReader();
+            reader.onload = function(e) {
+                paymentProofBase64 = e.target.result;
+                goToScreen(2);
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function checkShiftModal(select) {
+            if(select.value) {
+                showModal("Shift Allocation Notice", "The Final Shift Preference will be allocated by management as per seating capacity for the internship.");
+            }
+        }
+
+        function showModal(title, msg) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalMessage').innerText = msg;
+            document.getElementById('customModal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('customModal').classList.add('hidden');
+        }
+
+        function updateFullNameDisplay() {
+            let f = document.getElementById('formFirstName').value.trim();
+            let m = document.getElementById('formMiddleName').value.trim();
+            let l = document.getElementById('formLastName').value.trim();
+            let combined = (f + " " + (m ? m + " " : "") + l).trim();
+            document.getElementById('displayCombinedFullName').innerText = combined || "--";
+        }
+
+        function toggleOtherField(selectId, containerId) {
+            let sel = document.getElementById(selectId);
+            let cont = document.getElementById(containerId);
+            if(sel.value === "Other") {
+                cont.classList.remove('hidden');
+            } else {
+                cont.classList.add('hidden');
+            }
+        }
+
+        function togglePermanentAddress(checkbox) {
+            let permContainer = document.getElementById('permAddressContainer');
+            let presentAddr = document.getElementById('formAddress').value;
+            let permAddr = document.getElementById('formPermanentAddress');
+            if(checkbox.checked) {
+                permAddr.value = presentAddr;
+                permContainer.classList.add('hidden');
+            } else {
+                permAddr.value = "";
+                permContainer.classList.remove('hidden');
+            }
+        }
+
+        function calculateAge() {
+            let day = document.getElementById('dobDay').value;
+            let month = document.getElementById('dobMonth').value;
+            let year = document.getElementById('dobYear').value;
+            if(!day || !month || !year) return;
+            let dob = new Date(year, month - 1, day);
+            let diff = Date.now() - dob.getTime();
+            let ageDate = new Date(diff);
+            let age = Math.abs(ageDate.getUTCFullYear() - 1970);
+            document.getElementById('displayAge').innerText = age + " Years";
+        }
+
+        /* ================= SCREEN 2: FORM VALIDATION & MODERN BLIND SPELLING VERIFICATION ================= */
+        function validateScreen2() {
+            let shift = document.getElementById('shiftTimingSelect').value;
+            let firstName = document.getElementById('formFirstName').value.trim();
+            let lastName = document.getElementById('formLastName').value.trim();
+            let fathersName = document.getElementById('formFathersName').value.trim();
+            let mothersName = document.getElementById('formMothersName').value.trim();
+            let gender = document.getElementById('formGender').value;
+            let marital = document.getElementById('formMarital').value;
+            let dobDay = document.getElementById('dobDay').value;
+            let dobMonth = document.getElementById('dobMonth').value;
+            let dobYear = document.getElementById('dobYear').value;
+            let category = document.getElementById('formCategory').value;
+            let religion = document.getElementById('formReligion').value;
+            let college = document.getElementById('formCollege').value === "Other" ? document.getElementById('formCollegeOther').value.trim() : document.getElementById('formCollege').value;
+            let stream = document.getElementById('formStream').value === "Other" ? document.getElementById('formStreamOther').value.trim() : document.getElementById('formStream').value;
+            let major = document.getElementById('formMajor').value === "Other" ? document.getElementById('formMajorOther').value.trim() : document.getElementById('formMajor').value;
+            let address = document.getElementById('formAddress').value.trim();
+            let permAddress = document.getElementById('sameAddressCheck').checked ? address : document.getElementById('formPermanentAddress').value.trim();
+            let pin = document.getElementById('formPin').value.trim();
+            let mobile = document.getElementById('formMobileSelf').value.trim();
+            let email = document.getElementById('formEmail').value.trim();
+            let education = document.getElementById('formEducation').value;
+            let device = document.getElementById('formDevice').value;
+            let compSkills = document.getElementById('formComputerSkills').value;
+            let typingSkills = document.getElementById('formTypingSkills').value;
+
+            if(!shift || !firstName || !lastName || !fathersName || !mothersName || !gender || !marital || !dobDay || !dobMonth || !dobYear || !category || !religion || !college || !stream || !major || !address || !permAddress || pin.length !== 6 || mobile.length !== 10 || !email || !education || !device || !compSkills || !typingSkills) {
+                showError("Please fill in all mandatory fields correctly.");
+                return;
+            }
+
+            let emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if(!emailRegex.test(email)) {
+                showError("Please enter a valid active email address.");
+                return;
+            }
+
+            if(verifiedEmail !== email) {
+                verifiedEmail = email;
+                isFinalEmailVerified = false;
+            }
+
+            openSpellingModal();
+        }
+
+        function openSpellingModal() {
+            document.getElementById('blindVerifyFields').classList.remove('hidden');
+            document.getElementById('directEditNamesFields').classList.add('hidden');
+
+            let internInput = document.getElementById('confirmInternNameInput');
+            let fatherInput = document.getElementById('confirmFathersNameInput');
+            internInput.value = "";
+            fatherInput.value = "";
+
+            checkLiveSpellingMatch();
+            document.getElementById('spellingVerifyModal').classList.remove('hidden');
+            setTimeout(() => internInput.focus(), 100);
+        }
+
+        function closeSpellingModal() {
+            document.getElementById('spellingVerifyModal').classList.add('hidden');
+        }
+
+        function enableDirectNameEdit() {
+            document.getElementById('modalEditFirstName').value = document.getElementById('formFirstName').value.trim();
+            document.getElementById('modalEditMiddleName').value = document.getElementById('formMiddleName').value.trim();
+            document.getElementById('modalEditLastName').value = document.getElementById('formLastName').value.trim();
+            document.getElementById('modalEditFathersName').value = document.getElementById('formFathersName').value.trim();
+
+            document.getElementById('blindVerifyFields').classList.add('hidden');
+            document.getElementById('directEditNamesFields').classList.remove('hidden');
+        }
+
+        function cancelDirectNameEdit() {
+            document.getElementById('directEditNamesFields').classList.add('hidden');
+            document.getElementById('blindVerifyFields').classList.remove('hidden');
+        }
+
+        function saveDirectNameEdit() {
+            let newFirst = document.getElementById('modalEditFirstName').value.trim().toUpperCase();
+            let newMiddle = document.getElementById('modalEditMiddleName').value.trim().toUpperCase();
+            let newLast = document.getElementById('modalEditLastName').value.trim().toUpperCase();
+            let newFather = document.getElementById('modalEditFathersName').value.trim().toUpperCase();
+
+            if (!newFirst || !newLast || !newFather) {
+                showError("First Name, Last Name, and Father's Name cannot be empty.");
+                return;
+            }
+
+            document.getElementById('formFirstName').value = newFirst;
+            document.getElementById('formMiddleName').value = newMiddle;
+            document.getElementById('formLastName').value = newLast;
+            document.getElementById('formFathersName').value = newFather;
+            updateFullNameDisplay();
+
+            // Reset blind inputs so user types the updated names to verify
+            document.getElementById('confirmInternNameInput').value = "";
+            document.getElementById('confirmFathersNameInput').value = "";
+            checkLiveSpellingMatch();
+
+            document.getElementById('directEditNamesFields').classList.add('hidden');
+            document.getElementById('blindVerifyFields').classList.remove('hidden');
+            setTimeout(() => document.getElementById('confirmInternNameInput').focus(), 100);
+        }
+
+        function checkLiveSpellingMatch() {
+            let targetIntern = document.getElementById('displayCombinedFullName').innerText.trim().toUpperCase();
+            let targetFather = document.getElementById('formFathersName').value.trim().toUpperCase();
+
+            let internInput = document.getElementById('confirmInternNameInput');
+            let fatherInput = document.getElementById('confirmFathersNameInput');
+            
+            internInput.value = internInput.value.toUpperCase();
+            fatherInput.value = fatherInput.value.toUpperCase();
+
+            let typedIntern = internInput.value.trim();
+            let typedFather = fatherInput.value.trim();
+
+            let internMatch = typedIntern === targetIntern && targetIntern.length > 0;
+            let fatherMatch = typedFather === targetFather && targetFather.length > 0;
+
+            let internIcon = document.getElementById('internMatchIcon');
+            let fatherIcon = document.getElementById('fatherMatchIcon');
+
+            if (internMatch) {
+                internInput.className = "w-full px-3 py-2.5 pr-8 bg-emerald-50/40 border border-emerald-500 rounded-xl font-bold uppercase-input text-slate-800 focus:outline-none transition-colors";
+                internIcon.className = "fa-solid fa-circle-check text-emerald-600 absolute right-3 top-1/2 -translate-y-1/2 text-xs transition-colors";
+            } else {
+                internInput.className = "w-full px-3 py-2.5 pr-8 bg-white border border-slate-300 rounded-xl font-bold uppercase-input text-slate-800 focus:outline-none focus:border-indigo-500 transition-colors";
+                internIcon.className = "fa-solid fa-circle-check text-slate-300 absolute right-3 top-1/2 -translate-y-1/2 text-xs transition-colors";
+            }
+
+            if (fatherMatch) {
+                fatherInput.className = "w-full px-3 py-2.5 pr-8 bg-emerald-50/40 border border-emerald-500 rounded-xl font-bold uppercase-input text-slate-800 focus:outline-none transition-colors";
+                fatherIcon.className = "fa-solid fa-circle-check text-emerald-600 absolute right-3 top-1/2 -translate-y-1/2 text-xs transition-colors";
+            } else {
+                fatherInput.className = "w-full px-3 py-2.5 pr-8 bg-white border border-slate-300 rounded-xl font-bold uppercase-input text-slate-800 focus:outline-none focus:border-indigo-500 transition-colors";
+                fatherIcon.className = "fa-solid fa-circle-check text-slate-300 absolute right-3 top-1/2 -translate-y-1/2 text-xs transition-colors";
+            }
+
+            let confirmBtn = document.getElementById('confirmSpellingBtn');
+            if (internMatch && fatherMatch) {
+                confirmBtn.disabled = false;
+                confirmBtn.className = "w-2/3 bg-indigo-600 hover:bg-indigo-700 text-white font-black py-2.5 rounded-xl text-[10px] uppercase tracking-wider shadow-md transition-all cursor-pointer";
+            } else {
+                confirmBtn.disabled = true;
+                confirmBtn.className = "w-2/3 bg-slate-200 text-slate-400 font-black py-2.5 rounded-xl text-[10px] uppercase tracking-wider transition-all cursor-not-allowed";
+            }
+        }
+
+        function confirmSpellingVerification() {
+            closeSpellingModal();
+            goToScreen(3);
+        }
+
+        /* ================= SCREEN 3: REVIEW SCREEN ================= */
+        function populateReviewScreen() {
+            let f = document.getElementById('formFirstName').value.trim();
+            let m = document.getElementById('formMiddleName').value.trim();
+            let l = document.getElementById('formLastName').value.trim();
+            let fullName = (f + " " + (m ? m + " " : "") + l).trim();
+            let college = document.getElementById('formCollege').value === "Other" ? document.getElementById('formCollegeOther').value : document.getElementById('formCollege').value;
+            let stream = document.getElementById('formStream').value === "Other" ? document.getElementById('formStreamOther').value : document.getElementById('formStream').value;
+            let major = document.getElementById('formMajor').value === "Other" ? document.getElementById('formMajorOther').value : document.getElementById('formMajor').value;
+
+            let html = `
+                <p><strong>Full Name:</strong> ${fullName}</p>
+                <p><strong>Father's Name:</strong> ${document.getElementById('formFathersName').value}</p>
+                <p><strong>Mother's Name:</strong> ${document.getElementById('formMothersName').value}</p>
+                <p><strong>Email:</strong> ${verifiedEmail}</p>
+                <p><strong>Mobile (Self):</strong> ${document.getElementById('formMobileSelf').value}</p>
+                <p><strong>Shift:</strong> ${document.getElementById('shiftTimingSelect').value}</p>
+                <p><strong>College:</strong> ${college}</p>
+                <p><strong>Stream / Major:</strong> ${stream} / ${major}</p>
+                <p><strong>Transaction ID:</strong> ${document.getElementById('upiRrnInput').value}</p>
+            `;
+            document.getElementById('reviewContentBox').innerHTML = html;
+        }
+
+        /* ================= SCREEN 4: PHOTO CAPTURE & FINAL EMAIL OTP ================= */
+        function prepareScreen4EmailVerification() {
+            document.getElementById('finalVerifyEmailText').innerText = verifiedEmail;
+            document.getElementById('editFinalEmailContainer').classList.add('hidden');
+            document.getElementById('finalVerifyEmailText').classList.remove('hidden');
+            document.getElementById('editFinalEmailBtn').classList.remove('hidden');
+
+            if (isFinalEmailVerified) {
+                document.getElementById('finalEmailVerifiedBadge').classList.remove('hidden');
+                document.getElementById('finalSendOtpStep').classList.add('hidden');
+                document.getElementById('finalEnterOtpStep').classList.add('hidden');
+            } else {
+                document.getElementById('finalEmailVerifiedBadge').classList.add('hidden');
+                document.getElementById('finalSendOtpStep').classList.remove('hidden');
+                document.getElementById('finalEnterOtpStep').classList.add('hidden');
+            }
+            updateFinalSubmitButtonState();
+        }
+
+        function toggleEditFinalEmail() {
+            document.getElementById('editFinalEmailInput').value = verifiedEmail;
+            document.getElementById('finalVerifyEmailText').classList.add('hidden');
+            document.getElementById('editFinalEmailBtn').classList.add('hidden');
+            document.getElementById('editFinalEmailContainer').classList.remove('hidden');
+            document.getElementById('editFinalEmailInput').focus();
+        }
+
+        function cancelEditFinalEmail() {
+            document.getElementById('editFinalEmailContainer').classList.add('hidden');
+            document.getElementById('finalVerifyEmailText').classList.remove('hidden');
+            document.getElementById('editFinalEmailBtn').classList.remove('hidden');
+        }
+
+        function saveEditedFinalEmail() {
+            let newEmail = document.getElementById('editFinalEmailInput').value.trim();
+            let emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!newEmail || !emailRegex.test(newEmail)) {
+                showError("Please enter a valid active email address.");
+                return;
+            }
+
+            verifiedEmail = newEmail;
+            document.getElementById('formEmail').value = newEmail;
+            isFinalEmailVerified = false;
+
+            document.getElementById('finalVerifyEmailText').innerText = verifiedEmail;
+            document.getElementById('editFinalEmailContainer').classList.add('hidden');
+            document.getElementById('finalVerifyEmailText').classList.remove('hidden');
+            document.getElementById('editFinalEmailBtn').classList.remove('hidden');
+
+            // Reset OTP steps for the updated email
+            document.getElementById('finalEmailVerifiedBadge').classList.add('hidden');
+            document.getElementById('finalEnterOtpStep').classList.add('hidden');
+            document.getElementById('finalSendOtpStep').classList.remove('hidden');
+            document.getElementById('finalOtpInput').value = "";
+            updateFinalSubmitButtonState();
+        }
+
+        function triggerPhotoCapture() {
+            document.getElementById('passportPhotoInput').click();
+        }
+
+        function previewPassportPhoto(event) {
+            let file = event.target.files[0];
+            if(file) {
+                let reader = new FileReader();
+                reader.onload = function(e) {
+                    passportPhotoBase64 = e.target.result;
+                    let preview = document.getElementById('passportPhotoPreview');
+                    preview.src = passportPhotoBase64;
+                    preview.classList.remove('hidden');
+                    document.getElementById('photoPlaceholder').classList.add('hidden');
+                    document.getElementById('retakePhotoBtn').classList.remove('hidden');
+                    document.getElementById('finalEmailOtpBox').classList.remove('hidden');
+                    
+                    updateFinalSubmitButtonState();
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        async function requestFinalOTP() {
+            let firstName = document.getElementById('formFirstName').value.trim();
+            let middleName = document.getElementById('formMiddleName').value.trim();
+            let lastName = document.getElementById('formLastName').value.trim();
+            let fullName = (firstName + " " + (middleName ? middleName + " " : "") + lastName).trim();
+
+            if(!fullName || !verifiedEmail) {
+                showError("Missing name or email address.");
+                return;
+            }
+
+            let btn = document.getElementById('sendFinalOtpBtn');
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Sending OTP...`;
+
+            try {
+                let res = await fetch(APPS_SCRIPT_URL, {
+                    method: 'POST',
+                    body: JSON.stringify({ action: "send_otp", name: fullName, email: verifiedEmail })
+                });
+                let result = await res.json();
+
+                if(result.status === "success") {
+                    document.getElementById('finalSendOtpStep').classList.add('hidden');
+                    document.getElementById('finalEnterOtpStep').classList.remove('hidden');
+                    document.getElementById('finalOtpInput').value = "";
+                    document.getElementById('finalOtpInput').focus();
+                } else {
+                    showError("Failed to send OTP. Please check your email ID.");
+                }
+            } catch(e) {
+                showError("Network error while sending OTP.");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> Send Final Submission OTP`;
+            }
+        }
+
+        async function verifyFinalOTP() {
+            let otp = document.getElementById('finalOtpInput').value.trim();
+            if(!otp || otp.length < 6) {
+                showError("Please enter the 6-digit OTP sent to your email.");
+                return;
+            }
+
+            let btn = document.getElementById('verifyFinalOtpBtn');
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Verifying`;
+
+            try {
+                let res = await fetch(APPS_SCRIPT_URL, {
+                    method: 'POST',
+                    body: JSON.stringify({ action: "verify_otp", email: verifiedEmail, otp: otp })
+                });
+                let result = await res.json();
+
+                if(result.status === "success") {
+                    isFinalEmailVerified = true;
+                    document.getElementById('finalEnterOtpStep').classList.add('hidden');
+                    document.getElementById('finalEmailVerifiedBadge').classList.remove('hidden');
+                    updateFinalSubmitButtonState();
+                } else {
+                    showError("Invalid or expired OTP.");
+                }
+            } catch(e) {
+                showError("OTP verification failed.");
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = `Verify OTP`;
+            }
+        }
+
+        function updateFinalSubmitButtonState() {
+            let finalBtn = document.getElementById('finalSubmitBtn');
+            if (passportPhotoBase64 && isFinalEmailVerified) {
+                finalBtn.disabled = false;
+                finalBtn.className = "w-2/3 bg-indigo-600 hover:bg-indigo-700 text-white font-black py-3 rounded-xl text-[11px] uppercase tracking-wider shadow-md transition-all cursor-pointer";
+            } else {
+                finalBtn.disabled = true;
+                finalBtn.className = "w-2/3 bg-slate-200 text-slate-400 font-black py-3 rounded-xl text-[11px] uppercase tracking-wider transition-all cursor-not-allowed";
+            }
+        }
+
+        async function submitCompleteRegistration() {
+            if (!passportPhotoBase64 || !isFinalEmailVerified) {
+                showError("Please capture your passport photo and verify your email via OTP first.");
+                return;
+            }
+
+            let firstName = document.getElementById('formFirstName').value.trim();
+            let middleName = document.getElementById('formMiddleName').value.trim();
+            let lastName = document.getElementById('formLastName').value.trim();
+            let fullCombinedName = (firstName + " " + (middleName ? middleName + " " : "") + lastName).trim();
+            let permAddr = document.getElementById('sameAddressCheck').checked ? document.getElementById('formAddress').value : document.getElementById('formPermanentAddress').value;
+
+            generatedRegNo = "INT-REG-" + Math.floor(100000 + Math.random() * 900000);
+            
+            let payload = {
+                action: "register",
+                referenceNo: generatedRegNo,
+                fullName: fullCombinedName,
+                email: verifiedEmail,
+                paymentUpiRrn: document.getElementById('upiRrnInput').value,
+                paymentProofBase64: paymentProofBase64,
+                shiftTiming: document.getElementById('shiftTimingSelect').value,
+                college: document.getElementById('formCollege').value === "Other" ? document.getElementById('formCollegeOther').value : document.getElementById('formCollege').value,
+                stream: document.getElementById('formStream').value === "Other" ? document.getElementById('formStreamOther').value : document.getElementById('formStream').value,
+                majorSubject: document.getElementById('formMajor').value === "Other" ? document.getElementById('formMajorOther').value : document.getElementById('formMajor').value,
+                fathersName: document.getElementById('formFathersName').value,
+                mothersName: document.getElementById('formMothersName').value,
+                gender: document.getElementById('formGender').value,
+                maritalStatus: document.getElementById('formMarital').value,
+                dob: document.getElementById('dobDay').value + "/" + document.getElementById('dobMonth').value + "/" + document.getElementById('dobYear').value,
+                age: document.getElementById('displayAge').innerText,
+                category: document.getElementById('formCategory').value,
+                religion: document.getElementById('formReligion').value,
+                address: document.getElementById('formAddress').value,
+                permanentAddress: permAddr,
+                pinCode: document.getElementById('formPin').value,
+                nationality: "INDIAN",
+                mobileSelf: document.getElementById('formMobileSelf').value,
+                mobileGuardian: document.getElementById('formMobileGuardian').value,
+                education: document.getElementById('formEducation').value,
+                deviceStatus: document.getElementById('formDevice').value,
+                computerSkills: document.getElementById('formComputerSkills').value,
+                typingSkills: document.getElementById('formTypingSkills').value,
+                selfieBase64: passportPhotoBase64
+            };
+
+            let btn = document.getElementById('finalSubmitBtn');
+            btn.disabled = true;
+            btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> Submitting...`;
+
+            try {
+                let res = await fetch(APPS_SCRIPT_URL, {
+                    method: 'POST',
+                    body: JSON.stringify(payload)
+                });
+                let result = await res.json();
+
+                if(result.status === "success") {
+                    document.getElementById('receiptRefNo').innerText = generatedRegNo;
+                    document.getElementById('rcptName').innerText = payload.fullName;
+                    document.getElementById('rcptEmail').innerText = payload.email;
+                    document.getElementById('rcptShift').innerText = payload.shiftTiming;
+                    document.getElementById('rcptCollege').innerText = payload.college;
+                    document.getElementById('rcptRrn').innerText = payload.paymentUpiRrn;
+
+                    document.getElementById('cameraScanStage').classList.add('hidden');
+                    document.getElementById('receiptStage').classList.remove('hidden');
+                    document.getElementById('progressIndicator').innerText = "Registration Complete";
+                } else {
+                    showError("Server submission error.");
+                    btn.disabled = false;
+                    btn.innerHTML = `Complete Final Submission`;
+                }
+            } catch(e) {
+                showError("Failed to save data to Google Sheet.");
+                btn.disabled = false;
+                btn.innerHTML = `Complete Final Submission`;
+            }
+        }
+
+        function downloadReceipt() {
+            let card = document.getElementById('receiptCard');
+            html2canvas(card).then(canvas => {
+                let link = document.createElement('a');
+                link.download = generatedRegNo + '_Acknowledgement_Receipt.png';
+                link.href = canvas.toDataURL();
+                link.click();
+            });
+        }
+    </script>
+</body>
+</html>
