@@ -41,6 +41,10 @@
             z-index: 99;
             background: transparent;
         }
+        .field-error-highlight {
+            border-color: #e11d48 !important;
+            background-color: #fff1f2 !important;
+        }
     </style>
 </head>
 <body class="text-slate-900 min-h-screen flex flex-col justify-between selection:bg-indigo-500 selection:text-white">
@@ -174,9 +178,9 @@
 
                 <div class="space-y-3 text-[10px]">
                     <!-- Shift Timing -->
-                    <div>
+                    <div data-field-group="shift">
                         <label class="block font-bold text-slate-500 uppercase mb-1">Shift Timing Preference *</label>
-                        <select id="shiftTimingSelect" onchange="checkShiftModal(this)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
+                        <select id="shiftTimingSelect" onchange="checkShiftModal(this); clearFieldHighlight(this)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
                             <option value="" disabled selected>-- Select Shift Preference --</option>
                             <option value="Morning Batch- 09:30 to 01:30 Conducted by Darpan Sukla">Morning Batch- 09:30 to 01:30 (Conducted by Darpan Sukla)</option>
                             <option value="Evening Batch- 01:30 to 05:30 Conducted by Ms. Soma Chakraborty">Evening Batch- 01:30 to 05:30 (Conducted by Ms. Soma Chakraborty)</option>
@@ -184,45 +188,45 @@
                     </div>
 
                     <!-- Full Intern Name Setup -->
-                    <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-2">
+                    <div data-field-group="internName" class="p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-2">
                         <label class="block font-bold text-slate-700 uppercase">Intern Full Name *</label>
                         <div class="grid grid-cols-3 gap-1.5">
                             <div>
-                                <input type="text" id="formFirstName" placeholder="FIRST" oninput="convertToUpperCase(this); updateFullNameDisplay();" class="w-full px-2 py-2 bg-white border border-slate-200 rounded-lg font-bold uppercase-input text-slate-800">
+                                <input type="text" id="formFirstName" placeholder="FIRST *" oninput="convertToUpperCase(this); updateFullNameDisplay(); clearFieldHighlight(this)" class="w-full px-2 py-2 bg-white border border-slate-200 rounded-lg font-bold uppercase-input text-slate-800">
                             </div>
                             <div>
                                 <input type="text" id="formMiddleName" placeholder="MIDDLE" oninput="convertToUpperCase(this); updateFullNameDisplay();" class="w-full px-2 py-2 bg-white border border-slate-200 rounded-lg font-bold uppercase-input text-slate-800">
                             </div>
                             <div>
-                                <input type="text" id="formLastName" placeholder="LAST" oninput="convertToUpperCase(this); updateFullNameDisplay();" class="w-full px-2 py-2 bg-white border border-slate-200 rounded-lg font-bold uppercase-input text-slate-800">
+                                <input type="text" id="formLastName" placeholder="LAST *" oninput="convertToUpperCase(this); updateFullNameDisplay(); clearFieldHighlight(this)" class="w-full px-2 py-2 bg-white border border-slate-200 rounded-lg font-bold uppercase-input text-slate-800">
                             </div>
                         </div>
                         <p class="text-[10px] font-black text-indigo-700">Combined: <span id="displayCombinedFullName">--</span></p>
                     </div>
 
                     <!-- Father's Name -->
-                    <div>
+                    <div data-field-group="fathersName">
                         <label class="block font-bold text-slate-500 uppercase mb-1">Father's Name *</label>
-                        <input type="text" id="formFathersName" placeholder="ENTER FATHER NAME" oninput="convertToUpperCase(this)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold uppercase-input text-slate-800">
+                        <input type="text" id="formFathersName" placeholder="ENTER FATHER NAME" oninput="convertToUpperCase(this); clearFieldHighlight(this)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold uppercase-input text-slate-800">
                     </div>
-                    <div>
+                    <div data-field-group="mothersName">
                         <label class="block font-bold text-slate-500 uppercase mb-1">Mother's Name *</label>
-                        <input type="text" id="formMothersName" placeholder="ENTER MOTHER NAME" oninput="convertToUpperCase(this)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold uppercase-input text-slate-800">
+                        <input type="text" id="formMothersName" placeholder="ENTER MOTHER NAME" oninput="convertToUpperCase(this); clearFieldHighlight(this)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold uppercase-input text-slate-800">
                     </div>
 
                     <div class="grid grid-cols-2 gap-2">
-                        <div>
+                        <div data-field-group="gender">
                             <label class="block font-bold text-slate-500 uppercase mb-1">Gender *</label>
-                            <select id="formGender" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
+                            <select id="formGender" onchange="clearFieldHighlight(this)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
                                 <option value="" disabled selected>-- Select --</option>
                                 <option value="Male">Male</option>
                                 <option value="Female">Female</option>
                                 <option value="Others">Others</option>
                             </select>
                         </div>
-                        <div>
+                        <div data-field-group="marital">
                             <label class="block font-bold text-slate-500 uppercase mb-1">Marital Status *</label>
-                            <select id="formMarital" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
+                            <select id="formMarital" onchange="clearFieldHighlight(this)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
                                 <option value="" disabled selected>-- Select --</option>
                                 <option value="Single">Single</option>
                                 <option value="Married">Married</option>
@@ -231,18 +235,18 @@
                     </div>
 
                     <!-- Date of Birth & Live Age -->
-                    <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-2">
+                    <div data-field-group="dob" class="p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-2">
                         <label class="block font-bold text-slate-500 uppercase">Date of Birth (DD / MM / YYYY) *</label>
                         <div class="grid grid-cols-3 gap-2">
-                            <select id="dobDay" onchange="calculateAge()" class="px-2 py-1.5 bg-white border border-slate-200 rounded-lg font-bold">
+                            <select id="dobDay" onchange="calculateAge(); clearFieldHighlight(this)" class="px-2 py-1.5 bg-white border border-slate-200 rounded-lg font-bold">
                                 <option value="" disabled selected>Day</option>
                             </select>
-                            <select id="dobMonth" onchange="calculateAge()" class="px-2 py-1.5 bg-white border border-slate-200 rounded-lg font-bold">
+                            <select id="dobMonth" onchange="calculateAge(); clearFieldHighlight(this)" class="px-2 py-1.5 bg-white border border-slate-200 rounded-lg font-bold">
                                 <option value="" disabled selected>Month</option>
                                 <option value="1">Jan</option><option value="2">Feb</option><option value="3">Mar</option><option value="4">Apr</option><option value="5">May</option><option value="6">Jun</option>
                                 <option value="7">Jul</option><option value="8">Aug</option><option value="9">Sep</option><option value="10">Oct</option><option value="11">Nov</option><option value="12">Dec</option>
                             </select>
-                            <select id="dobYear" onchange="calculateAge()" class="px-2 py-1.5 bg-white border border-slate-200 rounded-lg font-bold">
+                            <select id="dobYear" onchange="calculateAge(); clearFieldHighlight(this)" class="px-2 py-1.5 bg-white border border-slate-200 rounded-lg font-bold">
                                 <option value="" disabled selected>Year</option>
                             </select>
                         </div>
@@ -250,9 +254,9 @@
                     </div>
 
                     <div class="grid grid-cols-2 gap-2">
-                        <div>
+                        <div data-field-group="category">
                             <label class="block font-bold text-slate-500 uppercase mb-1">Category *</label>
-                            <select id="formCategory" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
+                            <select id="formCategory" onchange="clearFieldHighlight(this)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
                                 <option value="" disabled selected>-- Select --</option>
                                 <option value="General (Unreserved)">General (Unreserved)</option>
                                 <option value="Economically Weaker Section (EWS)">Economically Weaker Section (EWS)</option>
@@ -262,9 +266,9 @@
                                 <option value="Other">Other</option>
                             </select>
                         </div>
-                        <div>
+                        <div data-field-group="religion">
                             <label class="block font-bold text-slate-500 uppercase mb-1">Religion *</label>
-                            <select id="formReligion" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
+                            <select id="formReligion" onchange="clearFieldHighlight(this)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
                                 <option value="" disabled selected>-- Select --</option>
                                 <option value="Hinduism">Hinduism</option>
                                 <option value="Islam">Islam</option>
@@ -278,9 +282,9 @@
                     </div>
 
                     <!-- College & Stream -->
-                    <div>
+                    <div data-field-group="college">
                         <label class="block font-bold text-slate-500 uppercase mb-1">Choose Your College *</label>
-                        <select id="formCollege" onchange="toggleOtherField('formCollege', 'otherCollegeContainer')" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
+                        <select id="formCollege" onchange="toggleOtherField('formCollege', 'otherCollegeContainer'); clearFieldHighlight(this)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
                             <option value="" disabled selected>-- Select College --</option>
                             <option value="Assam down town University">Assam down town University</option>
                             <option value="B. Borooah College">B. Borooah College</option>
@@ -292,13 +296,13 @@
                             <option value="Other">Other</option>
                         </select>
                         <div id="otherCollegeContainer" class="hidden mt-2">
-                            <input type="text" id="formCollegeOther" placeholder="ENTER COLLEGE NAME" oninput="convertToUpperCase(this)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold uppercase-input">
+                            <input type="text" id="formCollegeOther" placeholder="ENTER COLLEGE NAME" oninput="convertToUpperCase(this); clearFieldHighlight(this)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold uppercase-input">
                         </div>
                     </div>
 
-                    <div>
+                    <div data-field-group="stream">
                         <label class="block font-bold text-slate-500 uppercase mb-1">Choose Your Stream *</label>
-                        <select id="formStream" onchange="toggleOtherField('formStream', 'otherStreamContainer')" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
+                        <select id="formStream" onchange="toggleOtherField('formStream', 'otherStreamContainer'); clearFieldHighlight(this)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
                             <option value="" disabled selected>-- Select Stream --</option>
                             <option value="Arts">Arts</option>
                             <option value="Commerce">Commerce</option>
@@ -306,13 +310,13 @@
                             <option value="Other">Other</option>
                         </select>
                         <div id="otherStreamContainer" class="hidden mt-2">
-                            <input type="text" id="formStreamOther" placeholder="ENTER STREAM" oninput="convertToUpperCase(this)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold uppercase-input">
+                            <input type="text" id="formStreamOther" placeholder="ENTER STREAM" oninput="convertToUpperCase(this); clearFieldHighlight(this)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold uppercase-input">
                         </div>
                     </div>
 
-                    <div>
+                    <div data-field-group="major">
                         <label class="block font-bold text-slate-500 uppercase mb-1">What Is Your Major Subject? *</label>
-                        <select id="formMajor" onchange="toggleOtherField('formMajor', 'otherMajorContainer')" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
+                        <select id="formMajor" onchange="toggleOtherField('formMajor', 'otherMajorContainer'); clearFieldHighlight(this)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
                             <option value="" disabled selected>-- Select Major Subject --</option>
                             <option value="Accountancy">Accountancy</option><option value="Business Mathematics">Business Mathematics</option>
                             <option value="Chemistry">Chemistry</option><option value="Computer Science">Computer Science</option>
@@ -327,14 +331,14 @@
                             <option value="Zoology">Zoology</option><option value="Other">Other</option>
                         </select>
                         <div id="otherMajorContainer" class="hidden mt-2">
-                            <input type="text" id="formMajorOther" placeholder="ENTER MAJOR SUBJECT" oninput="convertToUpperCase(this)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold uppercase-input">
+                            <input type="text" id="formMajorOther" placeholder="ENTER MAJOR SUBJECT" oninput="convertToUpperCase(this); clearFieldHighlight(this)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold uppercase-input">
                         </div>
                     </div>
 
                     <!-- Addresses -->
-                    <div>
+                    <div data-field-group="address">
                         <label class="block font-bold text-slate-500 uppercase mb-1">Present / Postal Address *</label>
-                        <textarea id="formAddress" placeholder="ENTER PRESENT ADDRESS" oninput="convertToUpperCase(this)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold uppercase-input"></textarea>
+                        <textarea id="formAddress" placeholder="ENTER PRESENT ADDRESS" oninput="convertToUpperCase(this); clearFieldHighlight(this)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold uppercase-input"></textarea>
                     </div>
 
                     <div class="flex items-center space-x-2 py-1">
@@ -342,15 +346,16 @@
                         <label for="sameAddressCheck" class="font-bold text-slate-700 cursor-pointer">Permanent Address is same as Present Address</label>
                     </div>
 
-                    <div id="permAddressContainer">
+                    <div id="permAddressContainer" data-field-group="permAddress">
                         <label class="block font-bold text-slate-500 uppercase mb-1">Permanent Address *</label>
-                        <textarea id="formPermanentAddress" placeholder="ENTER PERMANENT ADDRESS" oninput="convertToUpperCase(this)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold uppercase-input"></textarea>
+                        <textarea id="formPermanentAddress" placeholder="ENTER PERMANENT ADDRESS" oninput="convertToUpperCase(this); clearFieldHighlight(this)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold uppercase-input"></textarea>
                     </div>
 
                     <div class="grid grid-cols-2 gap-2">
-                        <div>
+                        <div data-field-group="pin">
                             <label class="block font-bold text-slate-500 uppercase mb-1">PIN Code (6 Digits) *</label>
-                            <input type="text" id="formPin" maxlength="6" placeholder="781001" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold">
+                            <input type="text" id="formPin" inputmode="numeric" pattern="[0-9]*" maxlength="6" placeholder="781001" oninput="handlePinInput(this); clearFieldHighlight(this)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold">
+                            <p id="pinLiveWarning" class="hidden text-[9px] text-rose-600 font-bold mt-1"><i class="fa-solid fa-circle-exclamation"></i> Enter exactly 6 digits (numbers only).</p>
                         </div>
                         <div>
                             <label class="block font-bold text-slate-500 uppercase mb-1">Nationality *</label>
@@ -359,27 +364,28 @@
                     </div>
 
                     <div class="grid grid-cols-2 gap-2">
-                        <div>
+                        <div data-field-group="mobileSelf">
                             <label class="block font-bold text-slate-500 uppercase mb-1">Mobile No. (Self) *</label>
-                            <input type="text" id="formMobileSelf" maxlength="10" placeholder="10-digit number" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold">
+                            <input type="text" id="formMobileSelf" inputmode="numeric" pattern="[0-9]*" maxlength="10" placeholder="10-digit number" oninput="handleMobileSelfInput(this); clearFieldHighlight(this)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold">
+                            <p id="mobileSelfLiveWarning" class="hidden text-[9px] text-rose-600 font-bold mt-1"><i class="fa-solid fa-circle-exclamation"></i> Mobile number must be exactly 10 digits.</p>
                         </div>
                         <div>
                             <label class="block font-bold text-slate-500 uppercase mb-1">Mobile No. (Guardian)</label>
-                            <input type="text" id="formMobileGuardian" maxlength="10" placeholder="Optional" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold">
+                            <input type="text" id="formMobileGuardian" inputmode="numeric" pattern="[0-9]*" maxlength="10" placeholder="Optional" oninput="this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold">
                         </div>
                     </div>
-                    <div>
+                    <div data-field-group="email">
                         <label class="block font-bold text-slate-500 uppercase mb-1">Active E-mail Address *</label>
                         <div class="relative flex items-center">
-                            <input type="text" id="formEmail" onclick="triggerEmailWarningPopup()" oninput="handleEmailInput(this)" placeholder="username" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800 pr-24 focus:outline-none">
+                            <input type="text" id="formEmail" onclick="triggerEmailWarningPopup()" oninput="handleEmailInput(this); clearFieldHighlight(this)" placeholder="username" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800 pr-24 focus:outline-none">
                             <span id="emailDomainSuffix" class="absolute right-3 text-slate-400 font-bold text-[10px] pointer-events-none">@gmail.com</span>
                         </div>
                         <p class="text-[9px] text-indigo-600 font-semibold mt-1">Tip: Type your username; '@gmail.com' is added automatically. You can edit the domain provider if needed (e.g. @yahoo.com).</p>
                     </div>
 
-                    <div>
+                    <div data-field-group="education">
                         <label class="block font-bold text-slate-500 uppercase mb-1">Educational Qualification *</label>
-                        <select id="formEducation" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
+                        <select id="formEducation" onchange="clearFieldHighlight(this)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
                             <option value="" disabled selected>-- Select Qualification --</option>
                             <option value="12th Passed">12th Passed</option>
                             <option value="Pursuing graduation-1st Sem">Pursuing graduation-1st Sem</option>
@@ -392,9 +398,9 @@
                         </select>
                     </div>
 
-                    <div>
+                    <div data-field-group="device">
                         <label class="block font-bold text-slate-500 uppercase mb-1">Working Laptop or Tablet for Internship? *</label>
-                        <select id="formDevice" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
+                        <select id="formDevice" onchange="clearFieldHighlight(this)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
                             <option value="" disabled selected>-- Select Device Status --</option>
                             <option value="Yes, I have a laptop">Yes, I have a laptop</option>
                             <option value="Yes, I have a tablet">Yes, I have a tablet</option>
@@ -402,9 +408,9 @@
                         </select>
                     </div>
                     <div class="grid grid-cols-2 gap-2">
-                        <div>
+                        <div data-field-group="computerSkills">
                             <label class="block font-bold text-slate-500 uppercase mb-1">Basic Computer Skills *</label>
-                            <select id="formComputerSkills" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
+                            <select id="formComputerSkills" onchange="clearFieldHighlight(this)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
                                 <option value="" disabled selected>-- Select --</option>
                                 <option value="Beginner Level">Beginner Level</option>
                                 <option value="Intermediate Level">Intermediate Level</option>
@@ -412,9 +418,9 @@
                                 <option value="No Basic Computer Skills">No Basic Computer Skills</option>
                             </select>
                         </div>
-                        <div>
+                        <div data-field-group="typingSkills">
                             <label class="block font-bold text-slate-500 uppercase mb-1">Typing Skill Level *</label>
-                            <select id="formTypingSkills" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
+                            <select id="formTypingSkills" onchange="clearFieldHighlight(this)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
                                 <option value="" disabled selected>-- Select --</option>
                                 <option value="Beginner Level">Beginner Level</option>
                                 <option value="Intermediate Level">Intermediate Level</option>
@@ -422,6 +428,12 @@
                                 <option value="No Typing Skills">No Typing Skills</option>
                             </select>
                         </div>
+                    </div>
+
+                    <div id="missingFieldsActionBar" class="hidden pt-1">
+                        <button type="button" id="toggleAllFieldsBtn" onclick="toggleShowAllFormFields()" class="w-full bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 font-bold py-2 rounded-xl text-[10px] uppercase">
+                            Show All Form Fields
+                        </button>
                     </div>
 
                     <div class="flex gap-2 pt-3">
@@ -555,6 +567,16 @@
                             <p class="text-emerald-600 font-bold pt-1"><i class="fa-solid fa-circle-check"></i> Status: Verified & Enrolled</p>
                         </div>
 
+                        <!-- Persistent Action Buttons Before Rules -->
+                        <div data-html2canvas-ignore="true" class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                            <button type="button" onclick="downloadReceipt()" class="w-full bg-slate-900 hover:bg-black text-white font-black py-2.5 px-3 rounded-xl text-[10px] uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-sm">
+                                <i class="fa-solid fa-download"></i> Download Acknowledgement Receipt
+                            </button>
+                            <a href="https://chat.whatsapp.com/YOUR_GROUP_INVITE_LINK" target="_blank" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black py-2.5 px-3 rounded-xl text-[10px] uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-sm">
+                                <i class="fa-brands fa-whatsapp text-sm"></i> Join WhatsApp Group
+                            </a>
+                        </div>
+
                         <!-- Important Internship Rules & Guidelines on Receipt -->
                         <div class="bg-amber-50 border border-amber-200 p-2.5 rounded-xl space-y-1 text-[9px] text-amber-900">
                             <p class="font-black uppercase">Mandatory Rules & Guidelines (2027):</p>
@@ -565,12 +587,6 @@
                             <p>• <strong>Prohibitions:</strong> Drinking, smoking, and gutkha/tobacco consumption are strictly prohibited.</p>
                             <p>• <strong>Devices:</strong> Bringing your own laptop or tablet is strongly recommended for better experience (smartphone is acceptable if unavailable).</p>
                         </div>
-                    </div>
-
-                    <div class="flex gap-2">
-                        <button type="button" onclick="downloadReceipt()" class="flex-grow bg-slate-900 hover:bg-black text-white font-black py-3 rounded-xl text-[10px] uppercase tracking-wider">
-                            <i class="fa-solid fa-download"></i> Download Acknowledgement Receipt
-                        </button>
                     </div>
                 </div>
 
@@ -584,22 +600,25 @@
 
     </div>
 
-    <!-- WHATSAPP GROUP POPUP -->
-    <div id="whatsappModal" class="hidden fixed inset-0 bg-slate-900/70 backdrop-blur-md z-50 flex items-center justify-center p-4">
+    <!-- POST-SUBMISSION POPUP: DOWNLOAD RECEIPT & JOIN WHATSAPP GROUP -->
+    <div id="postSubmitModal" class="hidden fixed inset-0 bg-slate-900/75 backdrop-blur-md z-50 flex items-center justify-center p-4">
         <div class="bg-white rounded-2xl p-6 max-w-xs w-full text-center space-y-4 shadow-2xl border border-slate-100 animate-fade-in">
             <div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center mx-auto text-xl shadow-sm">
-                <i class="fa-brands fa-whatsapp"></i>
+                <i class="fa-solid fa-circle-check"></i>
             </div>
             <div class="space-y-1">
-                <h3 class="text-xs font-black uppercase text-slate-900 tracking-wide">Join WhatsApp Group</h3>
-                <p class="text-[10px] text-slate-500">Connect with your batchmates and faculty for important internship updates.</p>
+                <h3 class="text-xs font-black uppercase text-slate-900 tracking-wide">Application Submitted!</h3>
+                <p class="text-[10px] text-slate-500">Download your acknowledgement receipt and join the official WhatsApp group now.</p>
             </div>
-            <div class="space-y-2 pt-1">
-                <a href="https://chat.whatsapp.com/YOUR_GROUP_INVITE_LINK" target="_blank" onclick="closeWhatsappModal()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black py-3 rounded-xl text-[10px] uppercase tracking-wider block shadow-md">
-                    <i class="fa-brands fa-whatsapp text-sm mr-1"></i> Join WhatsApp Group Now
+            <div class="space-y-2.5 pt-1">
+                <button type="button" onclick="downloadReceipt()" class="w-full bg-slate-900 hover:bg-black text-white font-black py-3 rounded-xl text-[10px] uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-md">
+                    <i class="fa-solid fa-download"></i> Download Acknowledgement Receipt
+                </button>
+                <a href="https://chat.whatsapp.com/YOUR_GROUP_INVITE_LINK" target="_blank" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black py-3 rounded-xl text-[10px] uppercase tracking-wider flex items-center justify-center gap-1.5 shadow-md">
+                    <i class="fa-brands fa-whatsapp text-sm"></i> Join WhatsApp Group
                 </a>
-                <button type="button" onclick="closeWhatsappModal()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-xl text-[10px] uppercase">
-                    Skip for Now
+                <button type="button" onclick="closePostSubmitModal()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-xl text-[10px] uppercase">
+                    Close Window
                 </button>
             </div>
         </div>
@@ -697,6 +716,7 @@
         let paymentProofBase64 = "";
         let passportPhotoBase64 = "";
         let generatedRegNo = "";
+        let isFilteredMissingMode = false;
         let ytPlayer;
 
         window.addEventListener('DOMContentLoaded', () => {
@@ -786,6 +806,31 @@
             input.value = input.value.toUpperCase();
         }
 
+        /* ================= STRICT NUMERIC INPUT HANDLERS ================= */
+        function handlePinInput(input) {
+            input.value = input.value.replace(/[^0-9]/g, '').slice(0, 6);
+            let warn = document.getElementById('pinLiveWarning');
+            if (input.value.length > 0 && input.value.length < 6) {
+                warn.classList.remove('hidden');
+            } else {
+                warn.classList.add('hidden');
+            }
+        }
+
+        function handleMobileSelfInput(input) {
+            input.value = input.value.replace(/[^0-9]/g, '').slice(0, 10);
+            let warn = document.getElementById('mobileSelfLiveWarning');
+            if (input.value.length > 0 && input.value.length < 10) {
+                warn.classList.remove('hidden');
+            } else {
+                warn.classList.add('hidden');
+            }
+        }
+
+        function clearFieldHighlight(el) {
+            el.classList.remove('field-error-highlight');
+        }
+
         function copyTextDirect(elementId, labelName) {
             let textElement = document.getElementById(elementId);
             let textToCopy = textElement.innerText;
@@ -826,6 +871,9 @@
             document.getElementById('screen' + screenNum).classList.remove('hidden');
             document.getElementById('progressIndicator').innerText = "Screen " + screenNum + " of 4: " + getScreenTitle(screenNum);
 
+            if(screenNum === 2) {
+                resetFormFieldVisibility();
+            }
             if(screenNum === 3) {
                 populateReviewScreen();
             }
@@ -911,8 +959,8 @@
             document.getElementById('customModal').classList.add('hidden');
         }
 
-        function closeWhatsappModal() {
-            document.getElementById('whatsappModal').classList.add('hidden');
+        function closePostSubmitModal() {
+            document.getElementById('postSubmitModal').classList.add('hidden');
         }
 
         function updateFullNameDisplay() {
@@ -958,43 +1006,226 @@
             document.getElementById('displayAge').innerText = age + " Years";
         }
 
+        /* ================= FILTER TO SHOW ONLY MISSING / INVALID MANDATORY FIELDS ================= */
+        function resetFormFieldVisibility() {
+            isFilteredMissingMode = false;
+            document.getElementById('missingFieldsActionBar').classList.add('hidden');
+            document.querySelectorAll('#screen2 [data-field-group]').forEach(el => {
+                el.classList.remove('hidden');
+            });
+            document.querySelectorAll('#screen2 .grid.grid-cols-2').forEach(grid => {
+                grid.classList.remove('hidden');
+            });
+            let sameAddrRow = document.getElementById('sameAddressCheck').parentElement;
+            if (sameAddrRow) sameAddrRow.classList.remove('hidden');
+            if (document.getElementById('sameAddressCheck').checked) {
+                document.getElementById('permAddressContainer').classList.add('hidden');
+            }
+            let natContainer = document.getElementById('formNationality').parentElement;
+            if (natContainer) natContainer.classList.remove('hidden');
+            let guardContainer = document.getElementById('formMobileGuardian').parentElement;
+            if (guardContainer) guardContainer.classList.remove('hidden');
+        }
+
+        function toggleShowAllFormFields() {
+            if (isFilteredMissingMode) {
+                resetFormFieldVisibility();
+            }
+        }
+
+        function filterOnlyMissingFields(invalidGroups) {
+            isFilteredMissingMode = true;
+            document.querySelectorAll('#screen2 [data-field-group]').forEach(el => {
+                let groupName = el.getAttribute('data-field-group');
+                if (invalidGroups.includes(groupName)) {
+                    el.classList.remove('hidden');
+                } else {
+                    el.classList.add('hidden');
+                }
+            });
+
+            // Hide non-mandatory sibling boxes inside 2-column grids when filtering
+            let natContainer = document.getElementById('formNationality').parentElement;
+            if (natContainer) natContainer.classList.add('hidden');
+            let guardContainer = document.getElementById('formMobileGuardian').parentElement;
+            if (guardContainer) guardContainer.classList.add('hidden');
+            let sameAddrRow = document.getElementById('sameAddressCheck').parentElement;
+            if (sameAddrRow) sameAddrRow.classList.add('hidden');
+
+            // Hide any 2-column grid wrapper if all its children are hidden
+            document.querySelectorAll('#screen2 .grid.grid-cols-2').forEach(grid => {
+                let visibleChild = Array.from(grid.children).some(ch => !ch.classList.contains('hidden'));
+                if (!visibleChild) {
+                    grid.classList.add('hidden');
+                } else {
+                    grid.classList.remove('hidden');
+                }
+            });
+
+            document.getElementById('missingFieldsActionBar').classList.remove('hidden');
+            document.getElementById('screen2').scrollTop = 0;
+        }
+
         /* ================= SCREEN 2: FORM VALIDATION & MODERN BLIND SPELLING VERIFICATION ================= */
         function validateScreen2() {
-            let shift = document.getElementById('shiftTimingSelect').value;
-            let firstName = document.getElementById('formFirstName').value.trim();
-            let lastName = document.getElementById('formLastName').value.trim();
-            let fathersName = document.getElementById('formFathersName').value.trim();
-            let mothersName = document.getElementById('formMothersName').value.trim();
-            let gender = document.getElementById('formGender').value;
-            let marital = document.getElementById('formMarital').value;
-            let dobDay = document.getElementById('dobDay').value;
-            let dobMonth = document.getElementById('dobMonth').value;
-            let dobYear = document.getElementById('dobYear').value;
-            let category = document.getElementById('formCategory').value;
-            let religion = document.getElementById('formReligion').value;
-            let college = document.getElementById('formCollege').value === "Other" ? document.getElementById('formCollegeOther').value.trim() : document.getElementById('formCollege').value;
-            let stream = document.getElementById('formStream').value === "Other" ? document.getElementById('formStreamOther').value.trim() : document.getElementById('formStream').value;
-            let major = document.getElementById('formMajor').value === "Other" ? document.getElementById('formMajorOther').value.trim() : document.getElementById('formMajor').value;
-            let address = document.getElementById('formAddress').value.trim();
-            let permAddress = document.getElementById('sameAddressCheck').checked ? address : document.getElementById('formPermanentAddress').value.trim();
-            let pin = document.getElementById('formPin').value.trim();
-            let mobile = document.getElementById('formMobileSelf').value.trim();
-            let email = getFullEmailValue();
-            let education = document.getElementById('formEducation').value;
-            let device = document.getElementById('formDevice').value;
-            let compSkills = document.getElementById('formComputerSkills').value;
-            let typingSkills = document.getElementById('formTypingSkills').value;
+            let invalidGroups = [];
 
-            if(!shift || !firstName || !lastName || !fathersName || !mothersName || !gender || !marital || !dobDay || !dobMonth || !dobYear || !category || !religion || !college || !stream || !major || !address || !permAddress || pin.length !== 6 || mobile.length !== 10 || !email || !education || !device || !compSkills || !typingSkills) {
+            let shiftEl = document.getElementById('shiftTimingSelect');
+            if (!shiftEl.value) {
+                invalidGroups.push('shift');
+                shiftEl.classList.add('field-error-highlight');
+            }
+
+            let firstEl = document.getElementById('formFirstName');
+            let lastEl = document.getElementById('formLastName');
+            if (!firstEl.value.trim() || !lastEl.value.trim()) {
+                invalidGroups.push('internName');
+                if (!firstEl.value.trim()) firstEl.classList.add('field-error-highlight');
+                if (!lastEl.value.trim()) lastEl.classList.add('field-error-highlight');
+            }
+
+            let fatherEl = document.getElementById('formFathersName');
+            if (!fatherEl.value.trim()) {
+                invalidGroups.push('fathersName');
+                fatherEl.classList.add('field-error-highlight');
+            }
+
+            let motherEl = document.getElementById('formMothersName');
+            if (!motherEl.value.trim()) {
+                invalidGroups.push('mothersName');
+                motherEl.classList.add('field-error-highlight');
+            }
+
+            let genderEl = document.getElementById('formGender');
+            if (!genderEl.value) {
+                invalidGroups.push('gender');
+                genderEl.classList.add('field-error-highlight');
+            }
+
+            let maritalEl = document.getElementById('formMarital');
+            if (!maritalEl.value) {
+                invalidGroups.push('marital');
+                maritalEl.classList.add('field-error-highlight');
+            }
+
+            let dobDayEl = document.getElementById('dobDay');
+            let dobMonthEl = document.getElementById('dobMonth');
+            let dobYearEl = document.getElementById('dobYear');
+            if (!dobDayEl.value || !dobMonthEl.value || !dobYearEl.value) {
+                invalidGroups.push('dob');
+                if (!dobDayEl.value) dobDayEl.classList.add('field-error-highlight');
+                if (!dobMonthEl.value) dobMonthEl.classList.add('field-error-highlight');
+                if (!dobYearEl.value) dobYearEl.classList.add('field-error-highlight');
+            }
+
+            let categoryEl = document.getElementById('formCategory');
+            if (!categoryEl.value) {
+                invalidGroups.push('category');
+                categoryEl.classList.add('field-error-highlight');
+            }
+
+            let religionEl = document.getElementById('formReligion');
+            if (!religionEl.value) {
+                invalidGroups.push('religion');
+                religionEl.classList.add('field-error-highlight');
+            }
+
+            let collegeSel = document.getElementById('formCollege');
+            let collegeOther = document.getElementById('formCollegeOther');
+            let collegeVal = collegeSel.value === "Other" ? collegeOther.value.trim() : collegeSel.value;
+            if (!collegeVal) {
+                invalidGroups.push('college');
+                if (!collegeSel.value) collegeSel.classList.add('field-error-highlight');
+                else collegeOther.classList.add('field-error-highlight');
+            }
+
+            let streamSel = document.getElementById('formStream');
+            let streamOther = document.getElementById('formStreamOther');
+            let streamVal = streamSel.value === "Other" ? streamOther.value.trim() : streamSel.value;
+            if (!streamVal) {
+                invalidGroups.push('stream');
+                if (!streamSel.value) streamSel.classList.add('field-error-highlight');
+                else streamOther.classList.add('field-error-highlight');
+            }
+
+            let majorSel = document.getElementById('formMajor');
+            let majorOther = document.getElementById('formMajorOther');
+            let majorVal = majorSel.value === "Other" ? majorOther.value.trim() : majorSel.value;
+            if (!majorVal) {
+                invalidGroups.push('major');
+                if (!majorSel.value) majorSel.classList.add('field-error-highlight');
+                else majorOther.classList.add('field-error-highlight');
+            }
+
+            let addressEl = document.getElementById('formAddress');
+            if (!addressEl.value.trim()) {
+                invalidGroups.push('address');
+                addressEl.classList.add('field-error-highlight');
+            }
+
+            let sameChecked = document.getElementById('sameAddressCheck').checked;
+            let permEl = document.getElementById('formPermanentAddress');
+            let permAddress = sameChecked ? addressEl.value.trim() : permEl.value.trim();
+            if (!sameChecked && !permAddress) {
+                invalidGroups.push('permAddress');
+                permEl.classList.add('field-error-highlight');
+            }
+
+            let pinEl = document.getElementById('formPin');
+            let pinVal = pinEl.value.trim();
+            if (!/^[0-9]{6}$/.test(pinVal)) {
+                invalidGroups.push('pin');
+                pinEl.classList.add('field-error-highlight');
+                document.getElementById('pinLiveWarning').classList.remove('hidden');
+            }
+
+            let mobileEl = document.getElementById('formMobileSelf');
+            let mobileVal = mobileEl.value.trim();
+            if (!/^[0-9]{10}$/.test(mobileVal)) {
+                invalidGroups.push('mobileSelf');
+                mobileEl.classList.add('field-error-highlight');
+                document.getElementById('mobileSelfLiveWarning').classList.remove('hidden');
+            }
+
+            let emailEl = document.getElementById('formEmail');
+            let email = getFullEmailValue();
+            let emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!email || !emailRegex.test(email)) {
+                invalidGroups.push('email');
+                emailEl.classList.add('field-error-highlight');
+            }
+
+            let eduEl = document.getElementById('formEducation');
+            if (!eduEl.value) {
+                invalidGroups.push('education');
+                eduEl.classList.add('field-error-highlight');
+            }
+
+            let deviceEl = document.getElementById('formDevice');
+            if (!deviceEl.value) {
+                invalidGroups.push('device');
+                deviceEl.classList.add('field-error-highlight');
+            }
+
+            let compEl = document.getElementById('formComputerSkills');
+            if (!compEl.value) {
+                invalidGroups.push('computerSkills');
+                compEl.classList.add('field-error-highlight');
+            }
+
+            let typingEl = document.getElementById('formTypingSkills');
+            if (!typingEl.value) {
+                invalidGroups.push('typingSkills');
+                typingEl.classList.add('field-error-highlight');
+            }
+
+            if (invalidGroups.length > 0) {
+                filterOnlyMissingFields(invalidGroups);
                 showError("Please fill in all mandatory fields correctly.");
                 return;
             }
 
-            let emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            if(!emailRegex.test(email)) {
-                showError("Please enter a valid active email address.");
-                return;
-            }
+            resetFormFieldVisibility();
 
             if(verifiedEmail !== email) {
                 verifiedEmail = email;
@@ -1123,7 +1354,6 @@
             let stream = document.getElementById('formStream').value === "Other" ? document.getElementById('formStreamOther').value : document.getElementById('formStream').value;
             let major = document.getElementById('formMajor').value === "Other" ? document.getElementById('formMajorOther').value : document.getElementById('formMajor').value;
 
-            // Mask email for review
             let maskedEmail = maskEmailString(verifiedEmail);
 
             let html = `
@@ -1195,6 +1425,7 @@
 
             verifiedEmail = newEmail;
             document.getElementById('formEmail').value = newEmail;
+            handleEmailInput(document.getElementById('formEmail'));
             isFinalEmailVerified = false;
 
             document.getElementById('finalVerifyEmailText').innerText = verifiedEmail;
@@ -1384,10 +1615,10 @@
                     document.getElementById('receiptStage').classList.remove('hidden');
                     document.getElementById('progressIndicator').innerText = "Registration Complete";
 
-                    // Show WhatsApp popup after successful submission
+                    // Open Post-Submission Popup with Download Receipt & Join WhatsApp Group
                     setTimeout(() => {
-                        document.getElementById('whatsappModal').classList.remove('hidden');
-                    }, 500);
+                        document.getElementById('postSubmitModal').classList.remove('hidden');
+                    }, 400);
                 } else {
                     showError("Server submission error.");
                     btn.disabled = false;
