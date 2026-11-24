@@ -370,7 +370,11 @@
                     </div>
                     <div>
                         <label class="block font-bold text-slate-500 uppercase mb-1">Active E-mail Address *</label>
-                        <input type="email" id="formEmail" onclick="triggerEmailWarningPopup()" placeholder="Tap to enter active email address" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800">
+                        <div class="relative flex items-center">
+                            <input type="text" id="formEmail" onclick="triggerEmailWarningPopup()" oninput="handleEmailInput(this)" placeholder="username" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl font-bold text-slate-800 pr-24 focus:outline-none">
+                            <span id="emailDomainSuffix" class="absolute right-3 text-slate-400 font-bold text-[10px] pointer-events-none">@gmail.com</span>
+                        </div>
+                        <p class="text-[9px] text-indigo-600 font-semibold mt-1">Tip: Type your username; '@gmail.com' is added automatically. You can edit the domain provider if needed (e.g. @yahoo.com).</p>
                     </div>
 
                     <div>
@@ -488,7 +492,7 @@
                                 <span class="text-[9px] font-bold text-slate-400 uppercase block">Verification Email</span>
                                 <span id="finalVerifyEmailText" class="text-[11px] font-black text-slate-800 break-all"></span>
                                 <div id="editFinalEmailContainer" class="hidden mt-1.5 space-y-1.5">
-                                    <input type="email" id="editFinalEmailInput" placeholder="Enter active email address" class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-[11px] font-bold text-slate-800 focus:outline-none focus:border-indigo-500">
+                                    <input type="text" id="editFinalEmailInput" placeholder="Enter active email address" class="w-full px-2.5 py-1.5 bg-white border border-slate-300 rounded-lg text-[11px] font-bold text-slate-800 focus:outline-none focus:border-indigo-500">
                                     <div class="flex gap-1.5">
                                         <button type="button" onclick="saveEditedFinalEmail()" class="px-3 py-1 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-lg text-[9px] uppercase">Save Email</button>
                                         <button type="button" onclick="cancelEditFinalEmail()" class="px-3 py-1 bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold rounded-lg text-[9px] uppercase">Cancel</button>
@@ -559,7 +563,7 @@
                             <p>• <strong>Property & Conduct:</strong> Any damage to institution furniture will require full payment by the responsible intern. Zero tolerance for disrespect/arguing with faculty (certificate will be held).</p>
                             <p>• <strong>Strict Violations:</strong> Any violation by male or female interns will result in internship certificates being withheld. Fighting between interns will result in the institute directly handing over individuals to the police station.</p>
                             <p>• <strong>Prohibitions:</strong> Drinking, smoking, and gutkha/tobacco consumption are strictly prohibited.</p>
-                            <p>• <strong>Devices & Telegram:</strong> Bringing your own laptop or tablet is strongly recommended for better experience (smartphone is acceptable if unavailable). Morning batch interns must install Telegram.</p>
+                            <p>• <strong>Devices:</strong> Bringing your own laptop or tablet is strongly recommended for better experience (smartphone is acceptable if unavailable).</p>
                         </div>
                     </div>
 
@@ -567,9 +571,6 @@
                         <button type="button" onclick="downloadReceipt()" class="flex-grow bg-slate-900 hover:bg-black text-white font-black py-3 rounded-xl text-[10px] uppercase tracking-wider">
                             <i class="fa-solid fa-download"></i> Download Acknowledgement Receipt
                         </button>
-                        <a href="https://chat.whatsapp.com/YOUR_GROUP_INVITE_LINK" target="_blank" class="flex-grow bg-emerald-600 hover:bg-emerald-700 text-white font-black py-3 rounded-xl text-[10px] uppercase tracking-wider text-center flex items-center justify-center gap-1.5">
-                            <i class="fa-brands fa-whatsapp text-sm"></i> Join WhatsApp Group
-                        </a>
                     </div>
                 </div>
 
@@ -581,6 +582,27 @@
             Made by Darpan Sukla
         </footer>
 
+    </div>
+
+    <!-- WHATSAPP GROUP POPUP -->
+    <div id="whatsappModal" class="hidden fixed inset-0 bg-slate-900/70 backdrop-blur-md z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl p-6 max-w-xs w-full text-center space-y-4 shadow-2xl border border-slate-100 animate-fade-in">
+            <div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center mx-auto text-xl shadow-sm">
+                <i class="fa-brands fa-whatsapp"></i>
+            </div>
+            <div class="space-y-1">
+                <h3 class="text-xs font-black uppercase text-slate-900 tracking-wide">Join WhatsApp Group</h3>
+                <p class="text-[10px] text-slate-500">Connect with your batchmates and faculty for important internship updates.</p>
+            </div>
+            <div class="space-y-2 pt-1">
+                <a href="https://chat.whatsapp.com/YOUR_GROUP_INVITE_LINK" target="_blank" onclick="closeWhatsappModal()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-black py-3 rounded-xl text-[10px] uppercase tracking-wider block shadow-md">
+                    <i class="fa-brands fa-whatsapp text-sm mr-1"></i> Join WhatsApp Group Now
+                </a>
+                <button type="button" onclick="closeWhatsappModal()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold py-2.5 rounded-xl text-[10px] uppercase">
+                    Skip for Now
+                </button>
+            </div>
+        </div>
     </div>
 
     <!-- MODERN NAME & FATHER'S NAME SPELLING VERIFICATION MODAL -->
@@ -819,7 +841,7 @@
             if(num === 4) return "Photo & Final Email OTP";
         }
 
-        /* ================= EMAIL WARNING POP-UP ================= */
+        /* ================= EMAIL WARNING POP-UP & AUTO-DOMAIN ================= */
         function triggerEmailWarningPopup() {
             if (!emailWarningShown) {
                 emailWarningShown = true;
@@ -828,6 +850,26 @@
                     "Please enter a valid, active email address that you can access right now. You will receive a 6-digit OTP on this email to complete your final application submission."
                 );
             }
+        }
+
+        function handleEmailInput(input) {
+            let val = input.value;
+            let atIndex = val.indexOf('@');
+            let suffixEl = document.getElementById('emailDomainSuffix');
+            if (atIndex !== -1) {
+                suffixEl.style.display = 'none';
+            } else {
+                suffixEl.style.display = 'block';
+            }
+        }
+
+        function getFullEmailValue() {
+            let raw = document.getElementById('formEmail').value.trim();
+            if (!raw) return "";
+            if (raw.includes('@')) {
+                return raw;
+            }
+            return raw + "@gmail.com";
         }
 
         /* ================= SCREEN 1: PAYMENT VALIDATION ================= */
@@ -867,6 +909,10 @@
 
         function closeModal() {
             document.getElementById('customModal').classList.add('hidden');
+        }
+
+        function closeWhatsappModal() {
+            document.getElementById('whatsappModal').classList.add('hidden');
         }
 
         function updateFullNameDisplay() {
@@ -933,7 +979,7 @@
             let permAddress = document.getElementById('sameAddressCheck').checked ? address : document.getElementById('formPermanentAddress').value.trim();
             let pin = document.getElementById('formPin').value.trim();
             let mobile = document.getElementById('formMobileSelf').value.trim();
-            let email = document.getElementById('formEmail').value.trim();
+            let email = getFullEmailValue();
             let education = document.getElementById('formEducation').value;
             let device = document.getElementById('formDevice').value;
             let compSkills = document.getElementById('formComputerSkills').value;
@@ -1008,7 +1054,6 @@
             document.getElementById('formFathersName').value = newFather;
             updateFullNameDisplay();
 
-            // Reset blind inputs so user types the updated names to verify
             document.getElementById('confirmInternNameInput').value = "";
             document.getElementById('confirmFathersNameInput').value = "";
             checkLiveSpellingMatch();
@@ -1078,11 +1123,14 @@
             let stream = document.getElementById('formStream').value === "Other" ? document.getElementById('formStreamOther').value : document.getElementById('formStream').value;
             let major = document.getElementById('formMajor').value === "Other" ? document.getElementById('formMajorOther').value : document.getElementById('formMajor').value;
 
+            // Mask email for review
+            let maskedEmail = maskEmailString(verifiedEmail);
+
             let html = `
                 <p><strong>Full Name:</strong> ${fullName}</p>
                 <p><strong>Father's Name:</strong> ${document.getElementById('formFathersName').value}</p>
                 <p><strong>Mother's Name:</strong> ${document.getElementById('formMothersName').value}</p>
-                <p><strong>Email:</strong> ${verifiedEmail}</p>
+                <p><strong>Email:</strong> ${maskedEmail}</p>
                 <p><strong>Mobile (Self):</strong> ${document.getElementById('formMobileSelf').value}</p>
                 <p><strong>Shift:</strong> ${document.getElementById('shiftTimingSelect').value}</p>
                 <p><strong>College:</strong> ${college}</p>
@@ -1090,6 +1138,18 @@
                 <p><strong>Transaction ID:</strong> ${document.getElementById('upiRrnInput').value}</p>
             `;
             document.getElementById('reviewContentBox').innerHTML = html;
+        }
+
+        function maskEmailString(email) {
+            if (!email || !email.includes('@')) return "xxxx@gmail.com";
+            let parts = email.split('@');
+            let namePart = parts[0];
+            let domainPart = parts[1];
+            if (namePart.length <= 2) {
+                return "xx@" + domainPart;
+            }
+            let maskedName = namePart.substring(0, 2) + "xxxx" + namePart.substring(namePart.length - 1);
+            return maskedName + "@" + domainPart;
         }
 
         /* ================= SCREEN 4: PHOTO CAPTURE & FINAL EMAIL OTP ================= */
@@ -1142,7 +1202,6 @@
             document.getElementById('finalVerifyEmailText').classList.remove('hidden');
             document.getElementById('editFinalEmailBtn').classList.remove('hidden');
 
-            // Reset OTP steps for the updated email
             document.getElementById('finalEmailVerifiedBadge').classList.add('hidden');
             document.getElementById('finalEnterOtpStep').classList.add('hidden');
             document.getElementById('finalSendOtpStep').classList.remove('hidden');
@@ -1316,7 +1375,7 @@
                 if(result.status === "success") {
                     document.getElementById('receiptRefNo').innerText = generatedRegNo;
                     document.getElementById('rcptName').innerText = payload.fullName;
-                    document.getElementById('rcptEmail').innerText = payload.email;
+                    document.getElementById('rcptEmail').innerText = maskEmailString(payload.email);
                     document.getElementById('rcptShift').innerText = payload.shiftTiming;
                     document.getElementById('rcptCollege').innerText = payload.college;
                     document.getElementById('rcptRrn').innerText = payload.paymentUpiRrn;
@@ -1324,6 +1383,11 @@
                     document.getElementById('cameraScanStage').classList.add('hidden');
                     document.getElementById('receiptStage').classList.remove('hidden');
                     document.getElementById('progressIndicator').innerText = "Registration Complete";
+
+                    // Show WhatsApp popup after successful submission
+                    setTimeout(() => {
+                        document.getElementById('whatsappModal').classList.remove('hidden');
+                    }, 500);
                 } else {
                     showError("Server submission error.");
                     btn.disabled = false;
